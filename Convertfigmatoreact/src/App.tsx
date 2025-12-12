@@ -6,6 +6,7 @@ import { UserTransactionsPage } from "./src/pages/user/UserTransactionsPage";
 import { HelpSupportPage } from "./src/pages/user/HelpSupportPage";
 import { MessageChatPage } from "./src/pages/user/MessageChatPage";
 import { OverviewPage } from "./src/pages/user/OverviewPage";
+import { OverviewPage as CorporateOverviewPage } from "./src/pages/corporate/OverviewPage";
 import { SelectUserTypePage } from "./src/pages/auth/SelectUserTypePage";
 import { SignUpPage } from "./src/pages/auth/SignUpPage";
 import { VendorSignUpPage } from "./src/pages/auth/VendorSignUpPage";
@@ -36,6 +37,7 @@ import SendRemindersPage from "./src/pages/corporate/SendRemindersPage";
 import PersonalGoalsPage from "./src/pages/corporate/PersonalGoalsPage";
 import CorporateHelpSupportPage from "./src/pages/corporate/CorporateHelpSupportPage";
 import SaveDraftPage from "./src/pages/corporate/SaveDraftPage";
+import CorporateVouchersPage from "./src/pages/corporate/CorporateVouchersPage";
 import "./styles/globals.css";
 
 type Page =
@@ -87,7 +89,8 @@ type Page =
   | "personalGoals"
   | "corporateHelpSupport"
   | "saveDraft"
-  | "selectUserType";
+  | "selectUserType"
+  | "corporateVouchers";
 
 function App() {
   const [currentPage, setCurrentPage] = useState<Page>("selectUserType");
@@ -240,6 +243,13 @@ function App() {
             onNavigate={handleNavigate}
           />
         );
+      case "corporateVouchers":
+        return (
+          <CorporateVouchersPage
+            onNavigate={handleNavigate}
+            onLogout={handleLogout}
+          />
+        );
       case "profile":
         return (
           <ProfilePage
@@ -275,6 +285,7 @@ function App() {
         return (
           <CreateCampaignPage
             onNavigate={handleNavigate}
+            onLogout={handleLogout}
           />
         );
       case "editCampaign":
@@ -305,6 +316,7 @@ function App() {
         return (
           <CorporateHelpSupportPage
             onNavigate={handleNavigate}
+            onLogout={handleLogout}
           />
         );
       case "saveDraft":
@@ -339,7 +351,12 @@ function App() {
           />
         );
       case "overview":
-        return (
+        return accountType === "corporate" ? (
+          <CorporateOverviewPage
+            onNavigate={handleNavigate}
+            onLogout={handleLogout}
+          />
+        ) : (
           <OverviewPage
             onNavigate={handleNavigate}
             onLogout={handleLogout}

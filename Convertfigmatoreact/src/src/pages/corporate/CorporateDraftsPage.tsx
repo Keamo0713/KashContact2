@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { Users, Home } from 'lucide-react@0.487.0';
+import { Users, Home } from 'lucide-react';
 import { ImageWithFallback } from '../../../components/figma/ImageWithFallback';
 import { CorporateSidebar } from '../../components/layout/CorporateSidebar';
 import svgPaths from '../../../imports/svg-c7wojshvr9';
 
-type Page = 'corporateDashboard' | 'corporateCampaigns' | 'corporateProfile' | 'corporateCampaignDetail' | 'corporateSchedule' | 'corporateHelp' | 'corporateDrafts';
+type Page = "dashboard" | "campaigns" | "vouchers" | "transactions" | "profile" | "overview" | "draft" | "howItWorks" | "campaignDetail" | "viewCampaignDetail" | "messaging" | "serviceDetail" | "selectedServices" | "createCampaign" | "manageCampaign" | "contributors" | "contributorDetail" | "campaignSchedule" | "campaignsHistory" | "contribute" | "individualCampaign" | "groupCampaign" | "managingCampaigns" | "helpSupport" | "selectServices" | "signup" | "vendorSignup" | "otpVerification" | "signupSuccess" | "login" | "forgotPassword" | "createNewPassword" | "vendorDashboard" | "corporateDashboard" | "corporateCampaigns" | "corporateProfile" | "corporateTransactions" | "corporateDrafts" | "addMembers" | "campaignTransactions" | "cancelCampaign" | "editCampaign" | "viewCampaign" | "sendReminders" | "personalGoals" | "corporateHelpSupport" | "saveDraft" | "selectUserType";
 
 interface CorporateDraftsPageProps {
   onNavigate: (page: Page) => void;
@@ -113,8 +113,10 @@ export function CorporateDraftsPage({ onNavigate }: CorporateDraftsPageProps) {
           {/* Right side - Create button and Icons */}
           <div className="absolute right-8 flex items-center gap-4">
             {/* Create Button */}
-            <button className="bg-[#8363f2] px-6 h-[56px] rounded-[8px] flex items-center justify-center text-white font-['Inter',sans-serif] text-[20px] min-w-[150px]">
-              Create
+            <button 
+              onClick={() => onNavigate('createCampaign')}
+              className="bg-[#8363f2] px-6 h-[56px] rounded-[8px] flex items-center justify-center text-white font-['Inter',sans-serif] text-[20px] min-w-[150px]">
+              Create Campaign
             </button>
 
             {/* Bell Icon */}

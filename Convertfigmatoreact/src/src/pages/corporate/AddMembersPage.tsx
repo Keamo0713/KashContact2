@@ -1,239 +1,200 @@
 import { useState } from 'react';
-import { ArrowLeft, UserPlus, Search, Building, X, Check } from 'lucide-react';
+import { Search, X } from 'lucide-react';
+import { CorporateSidebar } from '../../components/layout/CorporateSidebar';
+
+type Page = "dashboard" | "campaigns" | "vouchers" | "transactions" | "profile" | "overview" | "draft" | "howItWorks" | "campaignDetail" | "viewCampaignDetail" | "messaging" | "serviceDetail" | "selectedServices" | "createCampaign" | "manageCampaign" | "contributors" | "contributorDetail" | "campaignSchedule" | "campaignsHistory" | "contribute" | "individualCampaign" | "groupCampaign" | "managingCampaigns" | "helpSupport" | "selectServices" | "signup" | "vendorSignup" | "otpVerification" | "signupSuccess" | "login" | "forgotPassword" | "createNewPassword" | "vendorDashboard" | "corporateDashboard" | "corporateCampaigns" | "corporateProfile" | "corporateTransactions" | "corporateDrafts" | "addMembers" | "campaignTransactions" | "cancelCampaign" | "editCampaign" | "viewCampaign" | "sendReminders" | "personalGoals" | "corporateHelpSupport" | "saveDraft" | "selectUserType";
 
 interface AddMembersPageProps {
-  onNavigate: (page: string) => void;
+  onNavigate: (page: Page) => void;
+  onLogout?: () => void;
 }
 
-export default function AddMembersPage({ onNavigate }: AddMembersPageProps) {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [selectedMembers, setSelectedMembers] = useState<string[]>([]);
-  const [selectedSponsors, setSelectedSponsors] = useState<string[]>([]);
+const mockMembers = [
+    { name: "Alicia Jones", role: "Admin" },
+    { name: "Ayanda Khumalo", role: "Contributor" },
+];
 
-  const members = [
-    { id: "1", name: "Alicia Jones", email: "alicia@example.com", role: "Admin", type: "member" },
-    { id: "2", name: "Ayanda Khumalo", email: "ayanda@example.com", role: "Contributor", type: "member" },
-    { id: "3", name: "Shaun Mkhize", email: "shaun@example.com", role: "Admin", type: "member" },
-  ];
+const mockSponsors = [
+    { name: "Kash Contact Group", type: "Corporate Sponsor" },
+    { name: "Chibulo Moonde", type: "Individual Sponsor" },
+];
 
-  const sponsors = [
-    { id: "s1", name: "Kash Contact Group", type: "Corporate Sponsor", category: "corporate" },
-    { id: "s2", name: "Chibulo Moonde", type: "Individual Sponsor", category: "individual" },
-    { id: "s3", name: "Tech Solutions Inc", type: "Corporate Sponsor", category: "corporate" },
-  ];
+export default function AddMembersPage({ onNavigate, onLogout }: AddMembersPageProps) {
+  const [members, setMembers] = useState(mockMembers);
+  const [sponsors, setSponsors] = useState(mockSponsors);
 
-  const toggleMember = (id: string) => {
-    setSelectedMembers((prev: string[]) =>
-      prev.includes(id)
-        ? prev.filter((memberId: string) => memberId !== id)
-        : [...prev, id]
-    );
+  const removeMember = (index: number) => {
+    setMembers(members.filter((_, i) => i !== index));
   };
 
-  const toggleSponsor = (id: string) => {
-    setSelectedSponsors((prev: string[]) =>
-      prev.includes(id)
-        ? prev.filter((sponsorId: string) => sponsorId !== id)
-        : [...prev, id]
-    );
+  const removeSponsor = (index: number) => {
+    setSponsors(sponsors.filter((_, i) => i !== index));
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="max-w-6xl mx-auto p-6">
-        {/* Header */}
-        <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center">
+    <div className="flex h-screen bg-gray-50">
+      <CorporateSidebar 
+        activePage="corporateCampaigns" 
+        onNavigate={onNavigate} 
+        onLogout={onLogout}
+      />
+      
+      <main className="flex-1 overflow-y-auto p-6">
+        <div className="max-w-7xl mx-auto">
+          {/* Header */}
+          <div className="mb-6">
+            <h1 className="text-2xl font-bold text-gray-900">Add Members</h1>
+            <p className="text-sm text-gray-600 mt-1">Invite team members to manage campaign & sponsors to sponsor it</p>
+          </div>
+
+          {/* Two Column Layout */}
+          <div className="flex space-x-8">
+            {/* Left Column: Add Members (Team) */}
+            <div className="flex-1 min-w-0 p-6 border border-gray-200 rounded-lg bg-white shadow-sm">
+                <h3 className="text-xl font-semibold text-gray-800 mb-6">Add Members</h3>
+                
+                {/* Search Input */}
+                <div className="relative mb-4">
+                    <input
+                        type="text"
+                        placeholder="Search by email or username"
+                        className="w-full border border-gray-300 rounded-lg py-3 pl-10 pr-4 focus:ring-[#8363f2] focus:border-[#8363f2] transition duration-150"
+                    />
+                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+                </div>
+
+                {/* Role Dropdown and Invite Button */}
+                <div className="flex items-center space-x-4 mb-8">
+                    <div className="flex-1">
+                        <div className="relative">
+                            <select
+                                className="w-full border border-gray-300 rounded-lg py-3 px-4 text-gray-500 appearance-none focus:ring-[#8363f2] focus:border-[#8363f2] transition duration-150"
+                            >
+                                <option value="" disabled selected>Role</option>
+                                <option value="admin">Admin</option>
+                                <option value="contributor">Contributor</option>
+                            </select>
+                            <svg className="absolute right-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400 pointer-events-none" viewBox="0 0 20 20" fill="currentColor">
+                                <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
+                    <button className="px-6 py-3 bg-[#8363f2] text-white rounded-lg font-medium hover:bg-[#7354e1] transition duration-150">
+                        Invites
+                    </button>
+                </div>
+                
+                {/* Current Members List */}
+                <div className="space-y-4">
+                    {members.map((member, index) => (
+                        <div 
+                            key={index} 
+                            className="flex items-center justify-between p-3 border border-gray-200 rounded-lg bg-gray-50"
+                        >
+                            <div className="flex items-center space-x-3">
+                                <div className="h-8 w-8 rounded-full bg-black flex items-center justify-center text-xs font-bold text-white">
+                                    {member.name.charAt(0)}
+                                </div>
+                                <div>
+                                    <p className="font-medium text-gray-900 leading-tight">{member.name}</p>
+                                    <p className="text-sm text-gray-500">{member.role}</p>
+                                </div>
+                            </div>
+                            <button 
+                                onClick={() => removeMember(index)}
+                                className="text-gray-400 hover:text-red-500 p-1 transition duration-150"
+                            >
+                                <X className="h-5 w-5" />
+                            </button>
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+            {/* Right Column: Add Sponsor */}
+            <div className="flex-1 min-w-0 p-6 border border-gray-200 rounded-lg bg-white shadow-sm">
+                <h3 className="text-xl font-semibold text-gray-800 mb-6">Add Sponsor</h3>
+                
+                {/* Search Input */}
+                <div className="relative mb-4">
+                    <input
+                        type="text"
+                        placeholder="Search by compony name or Sponsor"
+                        className="w-full border border-gray-300 rounded-lg py-3 pl-10 pr-4 focus:ring-[#8363f2] focus:border-[#8363f2] transition duration-150"
+                    />
+                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+                </div>
+
+                {/* Sponsor Type Dropdown and Add Button */}
+                <div className="flex items-center space-x-4 mb-8">
+                    <div className="flex-1">
+                        <div className="relative">
+                            <select
+                                className="w-full border border-gray-300 rounded-lg py-3 px-4 text-gray-500 appearance-none focus:ring-[#8363f2] focus:border-[#8363f2] transition duration-150"
+                            >
+                                <option value="" disabled selected>Sponsor Type</option>
+                                <option value="corporate">Corporate Sponsor</option>
+                                <option value="individual">Individual Sponsor</option>
+                            </select>
+                            <svg className="absolute right-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400 pointer-events-none" viewBox="0 0 20 20" fill="currentColor">
+                                <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
+                    <button className="px-6 py-3 bg-[#8363f2] text-white rounded-lg font-medium hover:bg-[#7354e1] transition duration-150">
+                        Add sponsor
+                    </button>
+                </div>
+
+                {/* Current Sponsors List */}
+                <div className="space-y-4">
+                    {sponsors.map((sponsor, index) => (
+                        <div 
+                            key={index} 
+                            className="flex items-center justify-between p-3 border border-gray-200 rounded-lg bg-gray-50"
+                        >
+                            <div className="flex items-center space-x-3">
+                                {/* Placeholder for logo/avatar */}
+                                <div className="h-8 w-8 rounded-full bg-black flex items-center justify-center text-xs font-bold text-white">
+                                     {sponsor.name === "Kash Contact Group" ? 'U' : sponsor.name.charAt(0)}
+                                </div>
+                                <div>
+                                    <p className="font-medium text-gray-900 leading-tight">{sponsor.name}</p>
+                                    <p className="text-sm text-gray-500">{sponsor.type}</p>
+                                </div>
+                            </div>
+                            <button 
+                                onClick={() => removeSponsor(index)}
+                                className="text-gray-400 hover:text-red-500 p-1 transition duration-150"
+                            >
+                                <X className="h-5 w-5" />
+                            </button>
+                        </div>
+                    ))}
+                </div>
+            </div>
+          </div>
+
+          {/* Footer Buttons */}
+          <div className="flex justify-end space-x-4 mt-8">
             <button
-              onClick={() => onNavigate("corporateDashboard")}
-              className="flex items-center text-gray-600 hover:text-gray-900 mr-4"
+              onClick={() => onNavigate("corporateCampaigns")}
+              className="px-6 py-2.5 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-100 transition-colors font-medium"
             >
-              <ArrowLeft className="w-4 h-4 mr-2" />
               Back
             </button>
-            <h1 className="text-2xl font-bold text-gray-900">Add Members</h1>
-          </div>
-          <div className="text-sm text-gray-600">
-            Invite team members to manage campaign & sponsors to sponsor it
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Left Column - Add Members */}
-          <div className="bg-white rounded-xl shadow-sm border p-6">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-lg font-bold">Add Team Members</h2>
-              <UserPlus className="w-5 h-5 text-gray-400" />
-            </div>
-
-            <div className="mb-6">
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Search by email or username
-              </label>
-              <div className="relative">
-                <Search className="w-4 h-4 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
-                <input
-                  type="text"
-                  placeholder="Enter email or username"
-                  className="input-field pl-10"
-                  value={searchTerm}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSearchTerm(e.target.value)}
-                />
-              </div>
-            </div>
-
-            <div className="mb-6">
-              <label className="block text-sm font-medium text-gray-700 mb-3">
-                Role
-              </label>
-              <div className="flex space-x-4">
-                <label className="flex items-center">
-                  <input type="radio" name="role" className="mr-2" defaultChecked />
-                  Admin
-                </label>
-                <label className="flex items-center">
-                  <input type="radio" name="role" className="mr-2" />
-                  Contributor
-                </label>
-              </div>
-            </div>
-
-            <div className="space-y-4">
-              <h3 className="font-medium text-gray-700">Invites</h3>
-              {members.map((member) => (
-                <div key={member.id} className="flex items-center justify-between p-3 border rounded-lg">
-                  <div className="flex items-center">
-                    <div className="w-10 h-10 bg-gray-200 rounded-full mr-3"></div>
-                    <div>
-                      <p className="font-medium">{member.name}</p>
-                      <p className="text-sm text-gray-600">{member.email}</p>
-                    </div>
-                  </div>
-                  <button
-                    onClick={() => toggleMember(member.id)}
-                    className={`px-3 py-1 rounded text-sm ${
-                      selectedMembers.includes(member.id)
-                        ? "bg-green-100 text-green-700"
-                        : "bg-gray-100 text-gray-700"
-                    }`}
-                  >
-                    {selectedMembers.includes(member.id) ? "Added" : "Add"}
-                  </button>
-                </div>
-              ))}
-            </div>
-
-            <button className="w-full mt-6 btn-primary">
-              Add Selected Members
+            <button
+              onClick={() => {
+                alert('Members and sponsors saved successfully!');
+                onNavigate("corporateCampaigns");
+              }}
+              className="px-6 py-2.5 bg-[#8363f2] text-white rounded-lg hover:bg-[#7354e1] transition-colors font-medium"
+            >
+              Save Changes
             </button>
           </div>
-
-          {/* Right Column - Add Sponsors */}
-          <div className="bg-white rounded-xl shadow-sm border p-6">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-lg font-bold">Add Sponsors</h2>
-              <Building className="w-5 h-5 text-gray-400" />
-            </div>
-
-            <div className="mb-6">
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Search sponsors
-              </label>
-              <div className="relative">
-                <Search className="w-4 h-4 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
-                <input
-                  type="text"
-                  placeholder="Search for sponsors"
-                  className="input-field pl-10"
-                />
-              </div>
-            </div>
-
-            <div className="mb-6">
-              <label className="block text-sm font-medium text-gray-700 mb-3">
-                Sponsor Type
-              </label>
-              <div className="flex space-x-4">
-                <label className="flex items-center">
-                  <input type="radio" name="sponsorType" className="mr-2" defaultChecked />
-                  All
-                </label>
-                <label className="flex items-center">
-                  <input type="radio" name="sponsorType" className="mr-2" />
-                  Corporate
-                </label>
-                <label className="flex items-center">
-                  <input type="radio" name="sponsorType" className="mr-2" />
-                  Individual
-                </label>
-              </div>
-            </div>
-
-            <div className="space-y-4">
-              <h3 className="font-medium text-gray-700">Available Sponsors</h3>
-              {sponsors.map((sponsor) => (
-                <div key={sponsor.id} className="flex items-center justify-between p-3 border rounded-lg">
-                  <div className="flex items-center">
-                    <div className="w-10 h-10 bg-gray-200 rounded-full mr-3"></div>
-                    <div>
-                      <p className="font-medium">{sponsor.name}</p>
-                      <p className="text-sm text-gray-600">{sponsor.type}</p>
-                    </div>
-                  </div>
-                  <button
-                    onClick={() => toggleSponsor(sponsor.id)}
-                    className={`px-3 py-1 rounded text-sm ${
-                      selectedSponsors.includes(sponsor.id)
-                        ? "bg-green-100 text-green-700"
-                        : "bg-gray-100 text-gray-700"
-                    }`}
-                  >
-                    {selectedSponsors.includes(sponsor.id) ? "Added" : "Add"}
-                  </button>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex space-x-3 mt-6">
-              <button className="flex-1 btn-secondary">Invite New Sponsor</button>
-              <button className="flex-1 btn-primary">Add Selected</button>
-            </div>
-          </div>
         </div>
-
-        {/* Selected Summary */}
-        <div className="mt-8 bg-white rounded-xl shadow-sm border p-6">
-          <h3 className="font-bold mb-4">Selected Summary</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <h4 className="font-medium mb-2">Team Members ({selectedMembers.length})</h4>
-              {selectedMembers.length === 0 ? (
-                <p className="text-gray-500 text-sm">No members selected</p>
-              ) : (
-                <div className="space-y-2">
-                  {selectedMembers.map((id: string) => {
-                    const member = members.find(m => m.id === id);
-                    return member ? <div key={id} className="text-sm">{member.name}</div> : null;
-                  })}
-                </div>
-              )}
-            </div>
-            <div>
-              <h4 className="font-medium mb-2">Sponsors ({selectedSponsors.length})</h4>
-              {selectedSponsors.length === 0 ? (
-                <p className="text-gray-500 text-sm">No sponsors selected</p>
-              ) : (
-                <div className="space-y-2">
-                  {selectedSponsors.map((id: string) => {
-                    const sponsor = sponsors.find(s => s.id === id);
-                    return sponsor ? <div key={id} className="text-sm">{sponsor.name}</div> : null;
-                  })}
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
+      </main>
     </div>
   );
 }

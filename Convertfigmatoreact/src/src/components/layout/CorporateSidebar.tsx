@@ -1,7 +1,8 @@
 import svgPaths from '../../../imports/svg-c93d13tepm';
 import imgKcLogoWhite2Transparent1 from "figma:asset/4b4bad59041302b06eae37218f1d3bd7c64d7d1e.png";
+import { Logo } from './Logo';
 
-type Page = 'dashboard' | 'campaigns' | 'vouchers' | 'transactions' | 'profile' | 'overview' | 'draft' | 'howItWorks' | 'campaignDetail' | 'messaging' | 'serviceDetail' | 'selectedServices' | 'createCampaign' | 'manageCampaign' | 'contributors' | 'contributorDetail' | 'campaignSchedule' | 'campaignsHistory' | 'contribute' | 'individualCampaign' | 'groupCampaign' | 'managingCampaigns' | 'helpSupport' | 'saveDraft' | 'selectServices' | 'signup' | 'vendorSignup' | 'otpVerification' | 'signupSuccess' | 'login' | 'forgotPassword' | 'createNewPassword' | 'selectUserType' | 'vendorDashboard' | 'corporateDashboard' | 'corporateCampaigns' | 'corporateVouchers' | 'corporateTransactions' | 'corporateProfile' | 'corporateOverview' | 'corporateDrafts' | 'corporateHelp' | 'addMembers' | 'campaignScheduleDetail' | 'campaignTransactions' | 'cancelCampaign' | 'createCampaignCorporate' | 'editCampaign' | 'viewCampaign' | 'sendReminders' | 'personalGoals' | 'corporateHelpSupport';
+type Page = "dashboard" | "campaigns" | "vouchers" | "transactions" | "profile" | "overview" | "draft" | "howItWorks" | "campaignDetail" | "viewCampaignDetail" | "messaging" | "serviceDetail" | "selectedServices" | "createCampaign" | "manageCampaign" | "contributors" | "contributorDetail" | "campaignSchedule" | "campaignsHistory" | "contribute" | "individualCampaign" | "groupCampaign" | "managingCampaigns" | "helpSupport" | "selectServices" | "signup" | "vendorSignup" | "otpVerification" | "signupSuccess" | "login" | "forgotPassword" | "createNewPassword" | "vendorDashboard" | "corporateDashboard" | "corporateCampaigns" | "corporateProfile" | "corporateTransactions" | "corporateDrafts" | "addMembers" | "campaignTransactions" | "cancelCampaign" | "editCampaign" | "viewCampaign" | "sendReminders" | "personalGoals" | "corporateHelpSupport" | "saveDraft" | "selectUserType" | "corporateVouchers";
 
 interface CorporateSidebarProps {
   activePage: Page;
@@ -37,11 +38,7 @@ export function CorporateSidebar({ activePage, onNavigate, onLogout }: Corporate
     <aside className="w-[240px] bg-white border-r border-gray-200 flex flex-col">
       {/* Logo */}
       <div className="p-6 flex items-center justify-center">
-        <img 
-          alt="KC Logo" 
-          className="h-12 w-auto object-contain" 
-          src={imgKcLogoWhite2Transparent1} 
-        />
+        <Logo className="h-10" />
       </div>
 
       {/* Navigation */}
@@ -65,6 +62,16 @@ export function CorporateSidebar({ activePage, onNavigate, onLogout }: Corporate
           label="Campaigns"
           active={activePage === 'campaigns' || activePage === 'corporateCampaigns'}
           onClick={() => onNavigate('corporateCampaigns')}
+        />
+        <SidebarItem
+          icon={
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+            </svg>
+          }
+          label="Vouchers"
+          active={activePage === 'vouchers' || activePage === 'corporateVouchers'}
+          onClick={() => onNavigate('corporateVouchers')}
         />
         <SidebarItem
           icon={
@@ -93,8 +100,8 @@ export function CorporateSidebar({ activePage, onNavigate, onLogout }: Corporate
             </svg>
           }
           label="Overview"
-          active={activePage === 'overview' || activePage === 'corporateOverview'}
-          onClick={() => onNavigate('corporateOverview')}
+          active={activePage === 'overview'}
+          onClick={() => onNavigate('overview')}
         />
         <SidebarItem
           icon={
@@ -117,8 +124,8 @@ export function CorporateSidebar({ activePage, onNavigate, onLogout }: Corporate
             </svg>
           }
           label="Help"
-          active={activePage === 'helpSupport'}
-          onClick={() => onNavigate('helpSupport')}
+          active={activePage === 'helpSupport' || activePage === 'corporateHelpSupport'}
+          onClick={() => onNavigate('corporateHelpSupport')}
         />
 
         <button 

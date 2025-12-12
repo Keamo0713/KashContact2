@@ -6,7 +6,7 @@ import { toast } from 'sonner';
 import svgPaths from '../../../imports/svg-c93d13tepm';
 import { CorporateSidebar } from '../../components/layout/CorporateSidebar';
 
-type Page = 'dashboard' | 'campaigns' | 'vouchers' | 'transactions' | 'profile' | 'overview' | 'draft' | 'howItWorks' | 'campaignDetail' | 'viewCampaign' | 'messaging' | 'messageChat' | 'serviceDetail' | 'selectedServices' | 'createCampaign' | 'manageCampaign' | 'contributors' | 'contributorDetail' | 'campaignSchedule' | 'myCampaignSchedule' | 'campaignsHistory' | 'contribute' | 'individualCampaign' | 'groupCampaign' | 'managingCampaigns' | 'helpSupport' | 'saveDraft' | 'selectServices' | 'viewCampaignDetail' | 'serviceProviders' | 'signup' | 'vendorSignup' | 'otpVerification' | 'signupSuccess' | 'login' | 'forgotPassword' | 'createNewPassword' | 'selectUserType' | 'vendorDashboard' | 'vendorProfile' | 'vendorCampaigns' | 'vendorServices' | 'vendorTransactions' | 'vendorOverview' | 'vendorDrafts' | 'vendorHelp' | 'vendorInvoice' | 'vendorReport' | 'approveBookingRequest' | 'editBooking' | 'corporateDashboard' | 'corporateCampaigns' | 'corporateProfile' | 'corporateCampaignDetail' | 'corporateSchedule' | 'corporateTransactions' | 'corporateVouchers' | 'corporateOverview' | 'corporateDrafts' | 'corporateHelp' | 'corporateGoalsTracker' | 'corporateTransactionsTable' | 'addMembers' | 'campaignScheduleDetail' | 'campaignTransactions' | 'cancelCampaign' | 'createCampaignCorporate' | 'editCampaign' | 'sendReminders' | 'personalGoals' | 'corporateHelpSupport';
+type Page = "dashboard" | "campaigns" | "vouchers" | "transactions" | "profile" | "overview" | "draft" | "howItWorks" | "campaignDetail" | "viewCampaignDetail" | "messaging" | "serviceDetail" | "selectedServices" | "createCampaign" | "manageCampaign" | "contributors" | "contributorDetail" | "campaignSchedule" | "campaignsHistory" | "contribute" | "individualCampaign" | "groupCampaign" | "managingCampaigns" | "helpSupport" | "selectServices" | "signup" | "vendorSignup" | "otpVerification" | "signupSuccess" | "login" | "forgotPassword" | "createNewPassword" | "vendorDashboard" | "corporateDashboard" | "corporateCampaigns" | "corporateProfile" | "corporateTransactions" | "corporateDrafts" | "addMembers" | "campaignTransactions" | "cancelCampaign" | "editCampaign" | "viewCampaign" | "sendReminders" | "personalGoals" | "corporateHelpSupport" | "saveDraft" | "selectUserType";
 
 interface CorporateDashboardPageProps {
   onNavigate: (page: Page) => void;
@@ -39,7 +39,7 @@ export function CorporateDashboardPage({ onNavigate, onLogout }: CorporateDashbo
   return (
     <div className="flex min-h-screen bg-white">
       {/* Sidebar */}
-      <CorporateSidebar onNavigate={onNavigate} onLogout={onLogout} />
+      <CorporateSidebar activePage="corporateDashboard" onNavigate={onNavigate} onLogout={onLogout} />
 
       {/* Main Content */}
       <div className="flex-1 overflow-auto bg-white">
@@ -47,16 +47,14 @@ export function CorporateDashboardPage({ onNavigate, onLogout }: CorporateDashbo
         <div className="bg-white border-b border-gray-200 px-8 py-6">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="font-['Inter',sans-serif] text-[16px] text-black">Welcome back/addmore digital</h1>
+              <h1 className="font-['Inter',sans-serif] text-[24px] font-bold bg-gradient-to-r from-[#8363f2] to-[#a78bfa] bg-clip-text text-transparent">
+                Welcome back, Addmore Digital
+              </h1>
+              <p className="font-['Inter',sans-serif] text-[13px] text-gray-500 mt-1">Ready to make an impact today?</p>
             </div>
             <div className="flex items-center gap-3">
-              <button 
-                onClick={() => onNavigate('createCampaignCorporate')}
-                className="flex items-center gap-2 px-4 py-2 text-[13px] bg-[#8363f2] text-white rounded-lg hover:bg-[#7354e1] transition-colors"
-              >
-                <span>Create Campaign</span>
-              </button>
-              <button                 onClick={() => onNavigate('createCampaignCorporate')}
+              
+              <button                 onClick={() => onNavigate('createCampaign')}
                 className="flex items-center gap-2 px-4 py-2 text-[13px] bg-[#8363f2] text-white rounded-lg hover:bg-[#7354e1] transition-colors"
               >
                 <span>Create Campaign</span>
