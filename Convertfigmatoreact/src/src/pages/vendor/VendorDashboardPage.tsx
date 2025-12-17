@@ -4,6 +4,7 @@ import { CampaignCancellationModal } from './CampaignCancellationModal';
 import { BookingDetailModal } from './BookingDetailModal';
 import { CreateMenuModal } from '../../components/modals/CreateMenuModal';
 import { Page } from '../../types';
+import { toast } from 'sonner';
 import { 
   Search, 
   Bell, 
@@ -32,6 +33,11 @@ export const VendorDashboardPage: React.FC<VendorDashboardPageProps> = ({ onNavi
   const [selectedDate, setSelectedDate] = useState<string>('');
   const [selectedCampaign, setSelectedCampaign] = useState<string>('Cape Town Gateway Weekend');
   const [showCreateMenu, setShowCreateMenu] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [showNotifications, setShowNotifications] = useState(false);
+  const [showProfileMenu, setShowProfileMenu] = useState(false);
+  const [showSort, setShowSort] = useState(false);
+  const [showFilter, setShowFilter] = useState(false);
 
   // --- DATA ---
   const campaigns = [
@@ -107,7 +113,13 @@ export const VendorDashboardPage: React.FC<VendorDashboardPageProps> = ({ onNavi
         {/* --- TOP BAR --- */}
         <div className="flex justify-between items-center mb-10">
           <div className="relative w-96">
-            <input type="text" placeholder="Search" className="w-full pl-6 pr-12 py-3 bg-gray-50 border border-gray-100 rounded-full text-sm" />
+            <input
+              type="text"
+              placeholder="Search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full pl-6 pr-12 py-3 bg-gray-50 border border-gray-100 rounded-full text-sm"
+            />
             <Search className="absolute right-5 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
           </div>
           <div className="flex items-center gap-6">
@@ -115,9 +127,15 @@ export const VendorDashboardPage: React.FC<VendorDashboardPageProps> = ({ onNavi
               Create
             </button>
             <div className="flex items-center gap-4 text-gray-600">
-              <Bell size={22} className="cursor-pointer" />
-              <ShoppingCart size={22} className="cursor-pointer" />
-              <div className="w-10 h-10 bg-gray-900 rounded-full flex items-center justify-center text-white"><User size={20} /></div>
+              <button onClick={() => setShowNotifications(!showNotifications)} className="relative">
+                <Bell size={22} className="cursor-pointer" />
+              </button>
+              <button onClick={() => onNavigate('vendorDrafts')} className="">
+                <ShoppingCart size={22} className="cursor-pointer" />
+              </button>
+              <button onClick={() => setShowProfileMenu(!showProfileMenu)} className="relative">
+                <div className="w-10 h-10 bg-gray-900 rounded-full flex items-center justify-center text-white"><User size={20} /></div>
+              </button>
             </div>
           </div>
         </div>
@@ -134,7 +152,10 @@ export const VendorDashboardPage: React.FC<VendorDashboardPageProps> = ({ onNavi
           <div className="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm flex flex-col">
             <div className="flex justify-between items-center mb-6">
               <h2 className="font-bold text-lg text-gray-800">Campaigns Overview</h2>
-              <button className="flex items-center gap-2 text-sm text-gray-600 bg-gray-50 px-4 py-2 rounded-xl border border-gray-100">
+              <button
+                onClick={() => setShowSort(!showSort)}
+                className="flex items-center gap-2 text-sm text-gray-600 bg-gray-50 px-4 py-2 rounded-xl border border-gray-100 relative"
+              >
                 <ListFilter size={16} /> Sort by
               </button>
             </div>
@@ -171,7 +192,10 @@ export const VendorDashboardPage: React.FC<VendorDashboardPageProps> = ({ onNavi
           <div className="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm flex flex-col">
             <div className="flex justify-between items-center mb-6">
               <h2 className="font-bold text-lg text-gray-800">Monthly revenue</h2>
-              <button className="flex items-center gap-2 text-sm text-gray-600 bg-gray-50 px-4 py-2 rounded-xl border border-gray-100">
+              <button
+                onClick={() => setShowFilter(!showFilter)}
+                className="flex items-center gap-2 text-sm text-gray-600 bg-gray-50 px-4 py-2 rounded-xl border border-gray-100 relative"
+              >
                 <Filter size={16} /> Filter By
               </button>
             </div>
@@ -302,6 +326,111 @@ export const VendorDashboardPage: React.FC<VendorDashboardPageProps> = ({ onNavi
         onClose={() => setShowCreateMenu(false)}
         onNavigate={onNavigate}
       />
+
+      {/* Notifications Popup */}
+      {showNotifications && (
+        <div className="absolute top-20 right-8 w-80 bg-white rounded-lg shadow-lg p-4 z-50 border border-gray-200">
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="font-semibold text-gray-900">Notifications</h3>
+            <button onClick={() => setShowNotifications(false)} className="text-gray-400 hover:text-gray-600">
+              <XCircle className="w-5 h-5" />
+            </button>
+          </div>
+          <div className="space-y-3">
+            <div className="p-3 bg-purple-50 rounded-lg">
+              <p className="text-sm text-gray-900">New booking request received</p>
+              <p className="text-xs text-gray-500 mt-1">2 hours ago</p>
+            </div>
+            <div className="p-3 bg-gray-50 rounded-lg">
+              <p className="text-sm text-gray-900">Payment confirmed for Cape Town Gateway</p>
+              <p className="text-xs text-gray-500 mt-1">5 hours ago</p>
+            </div>
+            <div className="p-3 bg-gray-50 rounded-lg">
+              <p className="text-sm text-gray-900">Campaign completed successfully</p>
+              <p className="text-xs text-gray-500 mt-1">1 day ago</p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Profile Menu */}
+      {showProfileMenu && (
+        <div className="absolute top-20 right-8 w-56 bg-white rounded-lg shadow-lg p-2 z-50 border border-gray-200">
+          <button
+            onClick={() => { onNavigate('vendorProfile'); setShowProfileMenu(false); }}
+            className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50"
+          >
+            View Profile
+          </button>
+          <button
+            onClick={() => { onNavigate('vendorHelpSupport'); setShowProfileMenu(false); }}
+            className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50"
+          >
+            Help & Support
+          </button>
+          <div className="border-t border-gray-200 my-1"></div>
+          <button
+            onClick={() => { onLogout(); setShowProfileMenu(false); }}
+            className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50 text-red-600"
+          >
+            Logout
+          </button>
+        </div>
+      )}
+
+      {/* Sort Dropdown */}
+      {showSort && (
+        <div className="absolute top-56 left-[600px] w-48 bg-white rounded-lg shadow-lg p-2 z-50 border border-gray-200">
+          <button
+            onClick={() => { toast.success('Sorted by Progress'); setShowSort(false); }}
+            className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50"
+          >
+            By Progress
+          </button>
+          <button
+            onClick={() => { toast.success('Sorted by Goal'); setShowSort(false); }}
+            className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50"
+          >
+            By Goal Amount
+          </button>
+          <button
+            onClick={() => { toast.success('Sorted by Saved'); setShowSort(false); }}
+            className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50"
+          >
+            By Saved Amount
+          </button>
+        </div>
+      )}
+
+      {/* Filter Dropdown */}
+      {showFilter && (
+        <div className="absolute top-56 right-[500px] w-56 bg-white rounded-lg shadow-lg p-2 z-50 border border-gray-200">
+          <button
+            onClick={() => { toast.success('Showing This Month'); setShowFilter(false); }}
+            className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50"
+          >
+            This Month
+          </button>
+          <button
+            onClick={() => { toast.success('Showing Last Month'); setShowFilter(false); }}
+            className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50"
+          >
+            Last Month
+          </button>
+          <button
+            onClick={() => { toast.success('Showing This Year'); setShowFilter(false); }}
+            className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50"
+          >
+            This Year
+          </button>
+          <button
+            onClick={() => { toast.success('Showing Custom Range'); setShowFilter(false); }}
+            className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50"
+          >
+            Custom Range
+          </button>
+        </div>
+      )}
     </div>
   );
 };

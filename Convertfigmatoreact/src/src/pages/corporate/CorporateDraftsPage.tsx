@@ -2,9 +2,8 @@ import { useState } from 'react';
 import { Users, Home } from 'lucide-react';
 import { ImageWithFallback } from '../../../components/figma/ImageWithFallback';
 import { CorporateSidebar } from '../../components/layout/CorporateSidebar';
+import { Page } from '../../types';
 import svgPaths from '../../../imports/svg-c7wojshvr9';
-
-type Page = "dashboard" | "campaigns" | "vouchers" | "transactions" | "profile" | "overview" | "draft" | "howItWorks" | "campaignDetail" | "viewCampaignDetail" | "messaging" | "serviceDetail" | "selectedServices" | "createCampaign" | "manageCampaign" | "contributors" | "contributorDetail" | "campaignSchedule" | "campaignsHistory" | "contribute" | "individualCampaign" | "groupCampaign" | "managingCampaigns" | "helpSupport" | "selectServices" | "signup" | "vendorSignup" | "otpVerification" | "signupSuccess" | "login" | "forgotPassword" | "createNewPassword" | "vendorDashboard" | "corporateDashboard" | "corporateCampaigns" | "corporateProfile" | "corporateTransactions" | "corporateDrafts" | "addMembers" | "campaignTransactions" | "cancelCampaign" | "editCampaign" | "viewCampaign" | "sendReminders" | "personalGoals" | "corporateHelpSupport" | "saveDraft" | "selectUserType";
 
 interface CorporateDraftsPageProps {
   onNavigate: (page: Page) => void;

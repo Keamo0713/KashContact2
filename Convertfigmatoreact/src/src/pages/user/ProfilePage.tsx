@@ -1,8 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { UserSidebar } from '../../components/layout/UserSidebar';
+import { Page } from '../../types';
 import svgPaths from '../../../imports/svg-c93d13tepm';
-import imgCoverPhoto from 'figma:asset/026a3c798370c1809b56f85f64931dc6993c6027.png';
-import imgEllipse45 from 'figma:asset/1a2305dbf685fe839ddb89accfcb91ad8e3ec824.png';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '../../../components/ui/dialog';
 import { Input } from '../../../components/ui/input';
 import { Label } from '../../../components/ui/label';
@@ -11,7 +10,8 @@ import { toast } from 'sonner';
 import Cropper from 'react-easy-crop';
 import { Point, Area } from 'react-easy-crop';
 
-type Page = 'dashboard' | 'campaigns' | 'vouchers' | 'transactions' | 'profile' | 'overview' | 'draft' | 'howItWorks' | 'campaignDetail' | 'messaging' | 'serviceDetail' | 'selectedServices' | 'createCampaign' | 'manageCampaign' | 'contributors' | 'contributorDetail' | 'campaignSchedule' | 'campaignsHistory' | 'contribute' | 'individualCampaign' | 'groupCampaign' | 'managingCampaigns' | 'helpSupport' | 'saveDraft' | 'selectServices' | 'signup' | 'vendorSignup' | 'otpVerification' | 'signupSuccess' | 'login' | 'forgotPassword' | 'createNewPassword' | 'selectUserType' | 'vendorDashboard' | 'corporateDashboard';
+const imgCoverPhoto = 'https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=1200';
+const imgEllipse45 = 'https://i.pravatar.cc/150?img=10';
 
 interface ProfilePageProps {
   className?: string;
@@ -45,6 +45,8 @@ export function ProfilePage({ className, onNavigate, onLogout }: ProfilePageProp
   const [showEditSecurity, setShowEditSecurity] = useState(false);
   const [showUploadPhoto, setShowUploadPhoto] = useState(false);
   const [showBankDetails, setShowBankDetails] = useState(false);
+  const [showEditCover, setShowEditCover] = useState(false);
+  const [coverPhoto, setCoverPhoto] = useState<string>(imgCoverPhoto);
   const [profilePhotoKey, setProfilePhotoKey] = useState(Date.now());
   const [currentPhoto, setCurrentPhoto] = useState<string>(imgEllipse45);
   
@@ -214,6 +216,19 @@ export function ProfilePage({ className, onNavigate, onLogout }: ProfilePageProp
     setShowBankDetails(false);
   };
 
+  const handleCoverPhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        setCoverPhoto(reader.result as string);
+        toast.success('Cover photo updated successfully!');
+        setShowEditCover(false);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
   return (
     <div className="flex min-h-screen bg-white">
       {/* Sidebar */}
@@ -225,12 +240,15 @@ export function ProfilePage({ className, onNavigate, onLogout }: ProfilePageProp
         <div className="relative">
           <div className="h-[180px] bg-gray-200 relative overflow-hidden">
             <img 
-              src={imgCoverPhoto} 
+              src={coverPhoto} 
               alt="Cover" 
               className="w-full h-full object-cover"
             />
             {/* Edit Cover Button */}
-            <button className="absolute top-3 right-3 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md hover:bg-gray-50">
+            <button
+              onClick={() => setShowEditCover(true)}
+              className="absolute top-3 right-3 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md hover:bg-gray-50"
+            >
               <Edit2 className="w-4 h-4 text-[#8363f2]" />
             </button>
           </div>
@@ -789,6 +807,47 @@ export function ProfilePage({ className, onNavigate, onLogout }: ProfilePageProp
               className="px-6 py-2 bg-[#8363f2] text-white rounded-lg hover:bg-[#7050e0]"
             >
               Save Changes
+            </button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Edit Cover Photo Dialog */}
+      <Dialog open={showEditCover} onOpenChange={setShowEditCover}>
+        <DialogContent className="sm:max-w-md">
+          <DialogTitle>Update Cover Photo</DialogTitle>
+          <DialogDescription>Upload a new cover photo for your profile</DialogDescription>
+          
+          <div className="space-y-4 py-4">
+            <div className="flex flex-col items-center gap-4">
+              {coverPhoto && (
+                <div className="w-full h-40 rounded-lg overflow-hidden border border-gray-200">
+                  <img src={coverPhoto} alt="Current cover" className="w-full h-full object-cover" />
+                </div>
+              )}
+              
+              <Label htmlFor="cover-upload" className="cursor-pointer">
+                <div className="flex items-center gap-2 px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors">
+                  <Upload className="w-4 h-4" />
+                  <span>Choose New Cover Photo</span>
+                </div>
+                <input
+                  id="cover-upload"
+                  type="file"
+                  accept="image/*"
+                  onChange={handleCoverPhotoUpload}
+                  className="hidden"
+                />
+              </Label>
+            </div>
+          </div>
+          
+          <div className="flex justify-end gap-3">
+            <button
+              onClick={() => setShowEditCover(false)}
+              className="px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50"
+            >
+              Cancel
             </button>
           </div>
         </DialogContent>

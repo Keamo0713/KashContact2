@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import { CorporateSidebar } from '../../components/layout/CorporateSidebar';
 import { toast } from 'sonner';
+import { X } from 'lucide-react';
+import { Page } from '../../types';
 import svgPaths from '../../../imports/svg-y9b8zn00t2';
-
-type Page = "dashboard" | "campaigns" | "vouchers" | "transactions" | "profile" | "overview" | "draft" | "howItWorks" | "campaignDetail" | "viewCampaignDetail" | "messaging" | "serviceDetail" | "selectedServices" | "createCampaign" | "manageCampaign" | "contributors" | "contributorDetail" | "campaignSchedule" | "campaignsHistory" | "contribute" | "individualCampaign" | "groupCampaign" | "managingCampaigns" | "helpSupport" | "selectServices" | "signup" | "vendorSignup" | "otpVerification" | "signupSuccess" | "login" | "forgotPassword" | "createNewPassword" | "vendorDashboard" | "corporateDashboard" | "corporateCampaigns" | "corporateProfile" | "corporateTransactions" | "corporateDrafts" | "addMembers" | "campaignTransactions" | "cancelCampaign" | "editCampaign" | "viewCampaign" | "sendReminders" | "personalGoals" | "corporateHelpSupport" | "saveDraft" | "selectUserType";
 
 interface CorporateCampaignsPageProps {
   onNavigate: (page: Page) => void;
@@ -67,6 +67,8 @@ const initialCampaigns = [
 export function CorporateCampaignsPage({ onNavigate, onLogout }: CorporateCampaignsPageProps) {
   const [campaigns, setCampaigns] = useState<any[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
+  const [showMenu, setShowMenu] = useState(false);
+  const [showProfileMenu, setShowProfileMenu] = useState(false);
 
   useEffect(() => {
     const savedCampaigns = localStorage.getItem('corporateCampaigns');
@@ -90,7 +92,10 @@ export function CorporateCampaignsPage({ onNavigate, onLogout }: CorporateCampai
         <div className="bg-white border-b border-gray-200 px-8 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <button className="w-6 h-6 flex items-center justify-center">
+              <button
+                onClick={() => setShowMenu(!showMenu)}
+                className="w-6 h-6 flex items-center justify-center relative"
+              >
                 <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24">
                   <path d={svgPaths.p44baf00} fill="black" />
                 </svg>
@@ -109,7 +114,10 @@ export function CorporateCampaignsPage({ onNavigate, onLogout }: CorporateCampai
               </div>
             </div>
 
-            <button className="w-6 h-6 flex items-center justify-center">
+            <button
+              onClick={() => setShowProfileMenu(!showProfileMenu)}
+              className="w-6 h-6 flex items-center justify-center relative"
+            >
               <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24">
                 <clipPath id="clip0_profile">
                   <rect fill="white" height="24" width="24" />
@@ -298,6 +306,62 @@ export function CorporateCampaignsPage({ onNavigate, onLogout }: CorporateCampai
           </div>
         </div>
       </div>
+
+      {/* Menu Dropdown */}
+      {showMenu && (
+        <div className="absolute top-20 left-8 w-56 bg-white rounded-lg shadow-lg p-2 z-50 border border-gray-200">
+          <button
+            onClick={() => { onNavigate('corporateDashboard'); setShowMenu(false); }}
+            className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50"
+          >
+            Dashboard
+          </button>
+          <button
+            onClick={() => { onNavigate('corporateCampaigns'); setShowMenu(false); }}
+            className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50"
+          >
+            Campaigns
+          </button>
+          <button
+            onClick={() => { onNavigate('corporateTransactions'); setShowMenu(false); }}
+            className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50"
+          >
+            Transactions
+          </button>
+          <div className="border-t border-gray-200 my-1"></div>
+          <button
+            onClick={() => setShowMenu(false)}
+            className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50 text-gray-500 text-sm"
+          >
+            Close
+          </button>
+        </div>
+      )}
+
+      {/* Profile Menu */}
+      {showProfileMenu && (
+        <div className="absolute top-20 right-8 w-56 bg-white rounded-lg shadow-lg p-2 z-50 border border-gray-200">
+          <button
+            onClick={() => { onNavigate('corporateProfile'); setShowProfileMenu(false); }}
+            className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50"
+          >
+            View Profile
+          </button>
+          <button
+            onClick={() => { onNavigate('corporateHelpSupport'); setShowProfileMenu(false); }}
+            className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50"
+          >
+            Help & Support
+          </button>
+          <div className="border-t border-gray-200 my-1"></div>
+          <button
+            onClick={() => { onLogout?.(); setShowProfileMenu(false); }}
+            className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50 text-red-600"
+          >
+            Logout
+          </button>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
-import { Calendar } from 'lucide-react@0.487.0';
+import { Calendar, X } from 'lucide-react';
+import { Page } from '../../types';
 import { UserSidebar } from '../../components/layout/UserSidebar';
+import { toast } from 'sonner';
 import svgPaths from '../../../imports/svg-c7dw9fhoda';
 import { ImageWithFallback } from '../../../components/figma/ImageWithFallback';
-
-type Page = 'dashboard' | 'campaigns' | 'vouchers' | 'transactions' | 'profile' | 'overview' | 'draft' | 'howItWorks' | 'campaignDetail' | 'viewCampaign' | 'messaging' | 'serviceDetail' | 'selectedServices' | 'createCampaign' | 'manageCampaign' | 'contributors' | 'contributorDetail' | 'campaignSchedule' | 'campaignsHistory' | 'contribute' | 'selectServices' | 'viewCampaignDetail' | 'helpSupport';
 
 interface Campaign {
   id: string;
@@ -38,6 +38,11 @@ export function OverviewPage({
 }: OverviewPageProps) {
   const [campaigns, setCampaigns] = useState<Campaign[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
+  const [showFilters, setShowFilters] = useState(false);
+  const [showSort, setShowSort] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [filterStatus, setFilterStatus] = useState<string>('all');
+  const [sortBy, setSortBy] = useState<'date' | 'goal' | 'progress'>('date');
 
   // Mock campaigns data for now - you can replace this with actual data later
   useEffect(() => {
@@ -76,6 +81,26 @@ export function OverviewPage({
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     // Search functionality can be added here
+  };
+
+  const handleFilterApply = () => {
+    toast.success(`Filtering by: ${filterStatus}`);
+    setShowFilters(false);
+  };
+
+  const handleSort = (sortOption: 'date' | 'goal' | 'progress') => {
+    setSortBy(sortOption);
+    toast.success(`Sorted by ${sortOption}`);
+    setShowSort(false);
+  };
+
+  const handleLoadMore = async () => {
+    setLoading(true);
+    // Simulate loading more campaigns
+    setTimeout(() => {
+      toast.success('More campaigns loaded');
+      setLoading(false);
+    }, 1000);
   };
 
   return (
@@ -165,7 +190,10 @@ export function OverviewPage({
             <h1 className="font-['Inter',sans-serif] text-[32px] text-black">Overview</h1>
             
             <div className="flex items-center gap-3">
-              <button className="border border-[#585859] bg-white text-[#575656] px-6 py-3 rounded-lg font-['Inter',sans-serif] text-[16px] hover:bg-gray-50 transition-colors flex items-center gap-2">
+              <button
+                onClick={() => setShowFilters(!showFilters)}
+                className="border border-[#585859] bg-white text-[#575656] px-6 py-3 rounded-lg font-['Inter',sans-serif] text-[16px] hover:bg-gray-50 transition-colors flex items-center gap-2"
+              >
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d={svgPaths.p2ddfcf80} />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d={svgPaths.p379c4600} opacity={0.5} />
@@ -173,7 +201,10 @@ export function OverviewPage({
                 Filters
               </button>
 
-              <button className="border border-[#585859] bg-white text-[#575656] px-6 py-3 rounded-lg font-['Inter',sans-serif] text-[16px] hover:bg-gray-50 transition-colors flex items-center gap-2">
+              <button
+                onClick={() => setShowSort(!showSort)}
+                className="border border-[#585859] bg-white text-[#575656] px-6 py-3 rounded-lg font-['Inter',sans-serif] text-[16px] hover:bg-gray-50 transition-colors flex items-center gap-2"
+              >
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12" />
                 </svg>
@@ -279,8 +310,88 @@ export function OverviewPage({
           {/* Load More Button */}
           {campaigns.length > 0 && (
             <div className="flex justify-center mt-8">
-              <button className="border border-[#acaaaa] bg-white text-[#6b6969] px-8 py-3 rounded-lg font-['Inter',sans-serif] text-[16px] hover:bg-gray-50 transition-colors">
-                Load More
+              <button
+                onClick={handleLoadMore}
+                disabled={loading}
+                className="border border-[#acaaaa] bg-white text-[#6b6969] px-8 py-3 rounded-lg font-['Inter',sans-serif] text-[16px] hover:bg-gray-50 transition-colors disabled:opacity-50"
+              >
+                {loading ? 'Loading...' : 'Load More'}
+              </button>
+            </div>
+          )}
+
+          {/* Filters Modal */}
+          {showFilters && (
+            <div className="absolute right-8 top-20 w-64 bg-white rounded-lg shadow-lg p-4 z-50 border border-gray-200">
+              <div className="flex items-center justify-between mb-3">
+                <h3 className="font-semibold text-gray-900">Filter Campaigns</h3>
+                <button onClick={() => setShowFilters(false)} className="text-gray-400 hover:text-gray-600">
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+              <div className="space-y-2">
+                <button
+                  onClick={() => setFilterStatus('all')}
+                  className={`w-full text-left px-3 py-2 rounded-lg ${filterStatus === 'all' ? 'bg-purple-50 text-purple-700' : 'hover:bg-gray-50'}`}
+                >
+                  All Campaigns
+                </button>
+                <button
+                  onClick={() => setFilterStatus('active')}
+                  className={`w-full text-left px-3 py-2 rounded-lg ${filterStatus === 'active' ? 'bg-purple-50 text-purple-700' : 'hover:bg-gray-50'}`}
+                >
+                  Active Only
+                </button>
+                <button
+                  onClick={() => setFilterStatus('completed')}
+                  className={`w-full text-left px-3 py-2 rounded-lg ${filterStatus === 'completed' ? 'bg-purple-50 text-purple-700' : 'hover:bg-gray-50'}`}
+                >
+                  Completed
+                </button>
+                <button
+                  onClick={() => setFilterStatus('upcoming')}
+                  className={`w-full text-left px-3 py-2 rounded-lg ${filterStatus === 'upcoming' ? 'bg-purple-50 text-purple-700' : 'hover:bg-gray-50'}`}
+                >
+                  Upcoming
+                </button>
+              </div>
+              <div className="mt-3 pt-3 border-t border-gray-200">
+                <button
+                  onClick={handleFilterApply}
+                  className="w-full px-4 py-2 bg-[#8363f2] text-white rounded-lg hover:bg-[#7053d9]"
+                >
+                  Apply Filter
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Sort Menu */}
+          {showSort && (
+            <div className="absolute right-8 top-20 w-56 bg-white rounded-lg shadow-lg p-2 z-50 border border-gray-200">
+              <div className="flex items-center justify-between px-2 py-1 mb-1">
+                <h3 className="font-semibold text-gray-900">Sort By</h3>
+                <button onClick={() => setShowSort(false)} className="text-gray-400 hover:text-gray-600">
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              <button
+                onClick={() => handleSort('date')}
+                className={`w-full text-left px-3 py-2 rounded-lg ${sortBy === 'date' ? 'bg-purple-50 text-purple-700' : 'hover:bg-gray-50'}`}
+              >
+                Date Created
+              </button>
+              <button
+                onClick={() => handleSort('goal')}
+                className={`w-full text-left px-3 py-2 rounded-lg ${sortBy === 'goal' ? 'bg-purple-50 text-purple-700' : 'hover:bg-gray-50'}`}
+              >
+                Goal Amount
+              </button>
+              <button
+                onClick={() => handleSort('progress')}
+                className={`w-full text-left px-3 py-2 rounded-lg ${sortBy === 'progress' ? 'bg-purple-50 text-purple-700' : 'hover:bg-gray-50'}`}
+              >
+                Progress %
               </button>
             </div>
           )}

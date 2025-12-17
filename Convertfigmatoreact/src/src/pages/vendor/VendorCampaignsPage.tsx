@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { VendorSidebar } from '../../components/layout/VendorSidebar';
 import { CreateMenuModal } from '../../components/modals/CreateMenuModal';
-import { Search, Bell, ShoppingCart, Filter, User, Calendar, MapPin, Users, LayoutGrid, MessageSquare } from 'lucide-react';
+import { Search, Bell, ShoppingCart, Filter, User, Calendar, MapPin, Users, LayoutGrid, MessageSquare, X } from 'lucide-react';
+import { toast } from 'sonner';
 
 type Page = 
   | "dashboard" | "campaigns" | "vouchers" | "transactions" | "profile" | "overview" | "draft" 
@@ -44,6 +45,10 @@ interface VendorCampaignsPageProps {
 export const VendorCampaignsPage: React.FC<VendorCampaignsPageProps> = ({ onNavigate, onLogout }) => {
   const [activePage] = useState<Page>('vendorCampaigns');
   const [showCreateMenu, setShowCreateMenu] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [showNotifications, setShowNotifications] = useState(false);
+  const [showProfileMenu, setShowProfileMenu] = useState(false);
+  const [showSort, setShowSort] = useState(false);
 
   const campaigns: Campaign[] = [
     {
@@ -96,7 +101,13 @@ export const VendorCampaignsPage: React.FC<VendorCampaignsPageProps> = ({ onNavi
         <header className="h-20 px-8 flex justify-between items-center border-b border-gray-100 bg-white sticky top-0 z-10">
           <div className="relative w-full max-w-md">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-300" size={18} />
-            <input type="text" placeholder="Search" className="w-full bg-gray-50 border-none rounded-full py-2.5 pl-12 pr-4 text-sm focus:ring-1 focus:ring-purple-100 outline-none" />
+            <input
+              type="text"
+              placeholder="Search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full bg-gray-50 border-none rounded-full py-2.5 pl-12 pr-4 text-sm focus:ring-1 focus:ring-purple-100 outline-none"
+            />
           </div>
           <div className="flex items-center gap-6">
             <button 
@@ -105,11 +116,17 @@ export const VendorCampaignsPage: React.FC<VendorCampaignsPageProps> = ({ onNavi
             >
               Create
             </button>
-            <Bell size={20} className="text-gray-400 cursor-pointer" />
-            <ShoppingCart size={20} className="text-gray-400 cursor-pointer" />
-            <div className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-400 border border-gray-100 overflow-hidden">
-               <User size={22} />
-            </div>
+            <button onClick={() => setShowNotifications(!showNotifications)} className="relative">
+              <Bell size={20} className="text-gray-400 cursor-pointer" />
+            </button>
+            <button onClick={() => onNavigate('vendorDrafts')}>
+              <ShoppingCart size={20} className="text-gray-400 cursor-pointer" />
+            </button>
+            <button onClick={() => setShowProfileMenu(!showProfileMenu)} className="relative">
+              <div className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-400 border border-gray-100 overflow-hidden">
+                 <User size={22} />
+              </div>
+            </button>
           </div>
         </header>
 
@@ -124,7 +141,10 @@ export const VendorCampaignsPage: React.FC<VendorCampaignsPageProps> = ({ onNavi
               <button className="p-2.5 bg-gray-50 text-[#8363f2] rounded-xl border border-purple-50">
                 <LayoutGrid size={20} />
               </button>
-              <button className="flex items-center gap-2 border border-gray-200 px-4 py-2 rounded-xl text-[10px] font-black text-gray-400 uppercase tracking-widest">
+              <button
+                onClick={() => setShowSort(!showSort)}
+                className="flex items-center gap-2 border border-gray-200 px-4 py-2 rounded-xl text-[10px] font-black text-gray-400 uppercase tracking-widest relative"
+              >
                 <Filter size={14} className="rotate-180" /> Sort by
               </button>
             </div>
@@ -219,6 +239,87 @@ export const VendorCampaignsPage: React.FC<VendorCampaignsPageProps> = ({ onNavi
         onClose={() => setShowCreateMenu(false)}
         onNavigate={onNavigate}
       />
+
+      {/* Notifications Popup */}
+      {showNotifications && (
+        <div className="absolute top-20 right-8 w-80 bg-white rounded-lg shadow-lg p-4 z-50 border border-gray-200">
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="font-semibold text-gray-900">Notifications</h3>
+            <button onClick={() => setShowNotifications(false)} className="text-gray-400 hover:text-gray-600">
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+          <div className="space-y-3">
+            <div className="p-3 bg-purple-50 rounded-lg">
+              <p className="text-sm text-gray-900">New campaign booking request</p>
+              <p className="text-xs text-gray-500 mt-1">1 hour ago</p>
+            </div>
+            <div className="p-3 bg-gray-50 rounded-lg">
+              <p className="text-sm text-gray-900">Campaign contribution received</p>
+              <p className="text-xs text-gray-500 mt-1">3 hours ago</p>
+            </div>
+            <div className="p-3 bg-gray-50 rounded-lg">
+              <p className="text-sm text-gray-900">Campaign status updated</p>
+              <p className="text-xs text-gray-500 mt-1">1 day ago</p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Profile Menu */}
+      {showProfileMenu && (
+        <div className="absolute top-20 right-8 w-56 bg-white rounded-lg shadow-lg p-2 z-50 border border-gray-200">
+          <button
+            onClick={() => { onNavigate('vendorProfile'); setShowProfileMenu(false); }}
+            className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50"
+          >
+            View Profile
+          </button>
+          <button
+            onClick={() => { onNavigate('vendorHelpSupport'); setShowProfileMenu(false); }}
+            className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50"
+          >
+            Help & Support
+          </button>
+          <div className="border-t border-gray-200 my-1"></div>
+          <button
+            onClick={() => { onLogout(); setShowProfileMenu(false); }}
+            className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50 text-red-600"
+          >
+            Logout
+          </button>
+        </div>
+      )}
+
+      {/* Sort Dropdown */}
+      {showSort && (
+        <div className="absolute top-48 right-56 w-56 bg-white rounded-lg shadow-lg p-2 z-50 border border-gray-200">
+          <button
+            onClick={() => { toast.success('Sorted by Date'); setShowSort(false); }}
+            className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50"
+          >
+            By Date
+          </button>
+          <button
+            onClick={() => { toast.success('Sorted by Progress'); setShowSort(false); }}
+            className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50"
+          >
+            By Progress
+          </button>
+          <button
+            onClick={() => { toast.success('Sorted by Status'); setShowSort(false); }}
+            className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50"
+          >
+            By Status
+          </button>
+          <button
+            onClick={() => { toast.success('Sorted by Amount'); setShowSort(false); }}
+            className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50"
+          >
+            By Amount
+          </button>
+        </div>
+      )}
     </div>
   );
 };

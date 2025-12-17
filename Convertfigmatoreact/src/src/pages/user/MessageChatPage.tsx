@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Search, MoreVertical, Smile, Send } from 'lucide-react';
+import { Search, MoreVertical, Smile, Send, X, Paperclip } from 'lucide-react';
 import { UserSidebar } from '../../components/layout/UserSidebar';
+import { toast } from 'sonner';
 
 type Page = "dashboard" | "campaigns" | "vouchers" | "transactions" | "profile" | "overview" | "draft" | "howItWorks" | "campaignDetail" | "viewCampaignDetail" | "messaging" | "serviceDetail" | "selectedServices" | "createCampaign" | "manageCampaign" | "contributors" | "contributorDetail" | "campaignSchedule" | "campaignsHistory" | "contribute" | "individualCampaign" | "groupCampaign" | "managingCampaigns" | "helpSupport" | "selectServices" | "signup" | "vendorSignup" | "otpVerification" | "signupSuccess" | "login" | "forgotPassword" | "createNewPassword" | "vendorDashboard" | "corporateDashboard" | "corporateCampaigns" | "corporateProfile" | "corporateTransactions" | "corporateDrafts" | "addMembers" | "campaignTransactions" | "cancelCampaign" | "editCampaign" | "viewCampaign" | "sendReminders" | "personalGoals" | "corporateHelpSupport" | "saveDraft" | "selectUserType";
 
@@ -122,12 +123,43 @@ const messages = [
 export function MessageChatPage({ onNavigate, onLogout }: MessageChatPageProps) {
   const [messageInput, setMessageInput] = useState('');
   const [selectedConversation, setSelectedConversation] = useState(conversations[0]);
+  const [showSearch, setShowSearch] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [showOptions, setShowOptions] = useState(false);
 
   const handleSendMessage = () => {
     if (messageInput.trim()) {
-      // Handle send message
+      toast.success('Message sent!');
       setMessageInput('');
     }
+  };
+
+  const handleAttachment = () => {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*,application/pdf,.doc,.docx';
+    input.onchange = (e: Event) => {
+      const file = (e.target as HTMLInputElement).files?.[0];
+      if (file) {
+        toast.success(`Attachment "${file.name}" added`);
+      }
+    };
+    input.click();
+  };
+
+  const handleDeleteConversation = () => {
+    toast.success('Conversation deleted');
+    setShowOptions(false);
+  };
+
+  const handleArchiveConversation = () => {
+    toast.success('Conversation archived');
+    setShowOptions(false);
+  };
+
+  const handleMarkUnread = () => {
+    toast.success('Marked as unread');
+    setShowOptions(false);
   };
 
   return (
@@ -208,12 +240,18 @@ export function MessageChatPage({ onNavigate, onLogout }: MessageChatPageProps) 
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <button className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
+            <button
+              onClick={() => setShowSearch(!showSearch)}
+              className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+            >
               <svg className="w-5 h-5 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             </button>
-            <button className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
+            <button
+              onClick={() => setShowOptions(!showOptions)}
+              className="p-2 hover:bg-gray-100 rounded-lg transition-colors relative"
+            >
               <MoreVertical className="w-5 h-5 text-gray-600" />
             </button>
           </div>
@@ -255,6 +293,12 @@ export function MessageChatPage({ onNavigate, onLogout }: MessageChatPageProps) 
                 className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8363f2] focus:border-transparent text-[14px]"
               />
               <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
+                <button
+                  onClick={handleAttachment}
+                  className="p-1 hover:bg-gray-200 rounded transition-colors"
+                >
+                  <Paperclip className="w-5 h-5 text-gray-400" />
+                </button>
                 <button className="p-1 hover:bg-gray-200 rounded transition-colors">
                   <Smile className="w-5 h-5 text-gray-400" />
                 </button>
@@ -268,6 +312,63 @@ export function MessageChatPage({ onNavigate, onLogout }: MessageChatPageProps) 
             </div>
           </div>
         </div>
+
+        {/* Search Bar (when toggled) */}
+        {showSearch && (
+          <div className="bg-gray-50 border-b border-gray-200 px-6 py-3">
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search messages..."
+                className="w-full pl-10 pr-10 py-2 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8363f2] text-[14px]"
+                autoFocus
+              />
+              <button
+                onClick={() => {
+                  setShowSearch(false);
+                  setSearchQuery('');
+                }}
+                className="absolute right-3 top-1/2 -translate-y-1/2"
+              >
+                <X className="w-5 h-5 text-gray-400 hover:text-gray-600" />
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Options Menu */}
+        {showOptions && (
+          <div className="absolute right-20 top-20 w-56 bg-white rounded-lg shadow-lg p-2 z-50 border border-gray-200">
+            <button
+              onClick={handleMarkUnread}
+              className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50 text-gray-700"
+            >
+              Mark as Unread
+            </button>
+            <button
+              onClick={handleArchiveConversation}
+              className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50 text-gray-700"
+            >
+              Archive Conversation
+            </button>
+            <button
+              onClick={handleDeleteConversation}
+              className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50 text-red-600"
+            >
+              Delete Conversation
+            </button>
+            <div className="border-t border-gray-200 my-1"></div>
+            <button
+              onClick={() => setShowOptions(false)}
+              className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50 text-gray-500 text-sm"
+            >
+              Close
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

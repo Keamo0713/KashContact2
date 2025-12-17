@@ -38,6 +38,7 @@ import PersonalGoalsPage from "./src/pages/corporate/PersonalGoalsPage";
 import CorporateHelpSupportPage from "./src/pages/corporate/CorporateHelpSupportPage";
 import SaveDraftPage from "./src/pages/corporate/SaveDraftPage";
 import CorporateVouchersPage from "./src/pages/corporate/CorporateVouchersPage";
+import { CampaignCreationPage } from "./src/pages/user/CampaignCreationPage";
 
 // Vendor pages
 import { VendorOverviewPage } from "./src/pages/vendor/VendorOverviewPage";
@@ -560,8 +561,18 @@ function App() {
           />
         );
       case "createCampaign":
+        // Route to appropriate create campaign page based on account type
+        if (accountType === "corporate") {
+          return (
+            <CreateCampaignPage
+              onNavigate={handleNavigate}
+              onLogout={handleLogout}
+            />
+          );
+        }
+        // Default to user campaign creation page
         return (
-          <CreateCampaignPage
+          <CampaignCreationPage
             onNavigate={handleNavigate}
             onLogout={handleLogout}
           />
