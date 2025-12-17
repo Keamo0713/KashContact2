@@ -131,7 +131,7 @@ export const VendorCampaignsPage: React.FC<VendorCampaignsPageProps> = ({ onNavi
         </header>
 
         {/* Main Content */}
-        <main className="p-10 max-w-5xl mx-auto w-full">
+        <main className="p-10 w-full">
           <div className="flex justify-between items-end mb-10">
             <div>
               <h1 className="text-2xl font-bold text-gray-900">Campaigns</h1>

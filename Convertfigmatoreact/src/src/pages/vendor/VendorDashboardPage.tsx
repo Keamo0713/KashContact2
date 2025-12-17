@@ -20,6 +20,8 @@ import {
   ShoppingCart,
   User
 } from 'lucide-react';
+import { DayPicker } from 'react-day-picker';
+import 'react-day-picker/dist/style.css';
 
 interface VendorDashboardPageProps {
   onNavigate: (page: Page) => void;
@@ -30,7 +32,7 @@ export const VendorDashboardPage: React.FC<VendorDashboardPageProps> = ({ onNavi
   const [activePage] = useState<Page>('vendorDashboard');
   const [showBookingModal, setShowBookingModal] = useState(false);
   const [showCancelModal, setShowCancelModal] = useState(false);
-  const [selectedDate, setSelectedDate] = useState<string>('');
+  const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date(2025, 2, 14));
   const [selectedCampaign, setSelectedCampaign] = useState<string>('Cape Town Gateway Weekend');
   const [showCreateMenu, setShowCreateMenu] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -38,6 +40,44 @@ export const VendorDashboardPage: React.FC<VendorDashboardPageProps> = ({ onNavi
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [showSort, setShowSort] = useState(false);
   const [showFilter, setShowFilter] = useState(false);
+  const [showVoucherSort, setShowVoucherSort] = useState(false);
+
+  const eventDays = [
+    new Date(2025, 11, 1),
+    new Date(2025, 11, 2),
+    new Date(2025, 11, 3),
+    new Date(2025, 11, 4),
+    new Date(2025, 11, 5),
+    new Date(2025, 11, 6),
+    new Date(2025, 11, 7),
+    new Date(2025, 11, 8),
+    new Date(2025, 11, 10),
+    new Date(2025, 11, 11),
+    new Date(2025, 11, 12),
+    new Date(2025, 11, 14),
+    new Date(2025, 11, 15),
+    new Date(2025, 11, 17),
+    new Date(2025, 11, 18),
+    new Date(2025, 11, 23),
+    new Date(2025, 11, 24),
+    new Date(2025, 11, 29),
+    new Date(2025, 11, 30),
+  ];
+
+  const modifiers = {
+    purple: eventDays.filter((_, i) => i % 4 === 0),
+    red: eventDays.filter((_, i) => i % 4 === 1),
+    indigo: eventDays.filter((_, i) => i % 4 === 2),
+    orange: eventDays.filter((_, i) => i % 4 === 3),
+  };
+
+  const modifiersClassNames = {
+    purple: 'bg-[#8363f2] text-white',
+    red: 'bg-red-500 text-white',
+    indigo: 'bg-indigo-900 text-white',
+    orange: 'bg-orange-500 text-white',
+    today: 'font-bold text-[#8363f2]',
+  };
 
   // --- DATA ---
   const campaigns = [
@@ -84,28 +124,13 @@ export const VendorDashboardPage: React.FC<VendorDashboardPageProps> = ({ onNavi
     }
   ];
 
-  // Calendar mapping
-  const calendarDays = [
-    { d: 27, c: 'text-gray-400' }, { d: 28, c: 'text-gray-400' }, { d: 1, c: 'bg-[#8363f2]' },
-    { d: 2, c: 'bg-red-500' }, { d: 3, c: 'bg-indigo-600' }, { d: 4, c: 'bg-indigo-600' },
-    { d: 5, c: 'bg-red-500' }, { d: 6, c: 'bg-indigo-600' }, { d: 7, c: 'bg-blue-600' },
-    { d: 8, c: 'bg-orange-500' }, { d: 9, c: 'bg-indigo-600' }, { d: 10, c: 'bg-[#8363f2]' },
-    { d: 11, c: 'bg-blue-600' }, { d: 12, c: 'bg-orange-500' }, { d: 13, c: 'bg-gray-100 text-gray-800' },
-    { d: 14, c: 'bg-gray-800' }, { d: 15, c: 'bg-orange-500' }, { d: 16, c: 'bg-gray-100 text-gray-800' },
-    { d: 17, c: 'bg-[#8363f2]' }, { d: 18, c: 'bg-gray-100 text-gray-800' }, { d: 19, c: 'bg-gray-800' },
-    { d: 20, c: 'bg-gray-100 text-gray-800' }, { d: 21, c: 'bg-gray-100 text-gray-800' }, { d: 22, c: 'bg-gray-100 text-gray-800' },
-    { d: 23, c: 'bg-indigo-900' }, { d: 24, c: 'bg-gray-800' }, { d: 25, c: 'bg-gray-100 text-gray-800' },
-    { d: 26, c: 'bg-gray-100 text-gray-800' }, { d: 27, c: 'bg-gray-100 text-gray-800' }, { d: 28, c: 'bg-gray-100 text-gray-800' },
-    { d: 29, c: 'bg-blue-600' }, { d: 30, c: 'bg-orange-500' }, { d: 31, c: 'bg-gray-100 text-gray-800' }
-  ];
-
-  const handleDateClick = (day: number) => {
-    setSelectedDate(`March ${day}, 2025`);
+  const handleDateClick = (day: Date) => {
+    setSelectedDate(day);
     setShowBookingModal(true);
   };
 
   return (
-    <div className="flex min-h-screen bg-white">
+    <div className="flex min-h-screen bg-gray-50">
       <VendorSidebar activePage={activePage} onNavigate={onNavigate} onLogout={onLogout} />
       
       <div className="flex-1 p-8 overflow-y-auto">
@@ -146,7 +171,7 @@ export const VendorDashboardPage: React.FC<VendorDashboardPageProps> = ({ onNavi
         </div>
 
         {/* --- MAIN 2x2 GRID --- */}
-        <div className="grid grid-cols-2 grid-rows-2 gap-6 h-[680px]">
+        <div className="grid grid-cols-2 gap-6">
           
           {/* Campaigns Overview */}
           <div className="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm flex flex-col">
@@ -164,20 +189,12 @@ export const VendorDashboardPage: React.FC<VendorDashboardPageProps> = ({ onNavi
                 <div key={i} className="flex gap-5 items-start group">
                   <div className="flex-1">
                     <p className="font-bold text-gray-900 mb-1">{c.name}</p>
-                    <p className="text-xs text-gray-400 mb-3 uppercase tracking-tighter">Goal R{c.goal.toLocaleString()} - Saved R{c.saved.toLocaleString()}</p>
-                    <div className="relative pt-1">
-                      <div className="overflow-hidden h-2.5 mb-1 flex rounded-full bg-gray-100">
-                        <div style={{ width: `${c.progress}%`, backgroundColor: c.color }} className="flex rounded-full transition-all" />
+                    <p className="text-xs text-gray-400 mb-2 uppercase tracking-tighter">Goal R{c.goal.toLocaleString()} - Saved R{c.saved.toLocaleString()}</p>
+                    <div className="flex items-center gap-3">
+                      <div className="flex-1 overflow-hidden h-2 rounded-full bg-gray-100">
+                        <div style={{ width: `${c.progress}%`, backgroundColor: c.color }} className="h-full rounded-full transition-all" />
                       </div>
-                      <div className="flex justify-between items-center mt-1">
-                        <button 
-                            onClick={() => { setSelectedCampaign(c.name); setShowCancelModal(true); }}
-                            className="text-[10px] text-red-500 opacity-0 group-hover:opacity-100 font-bold uppercase"
-                        >
-                            Cancel
-                        </button>
-                        <p className="text-[10px] font-bold text-gray-500">{c.progress}%</p>
-                      </div>
+                      <span className="text-[10px] font-bold text-gray-500 w-8">{c.progress}%</span>
                     </div>
                   </div>
                   <div className="w-24 h-16 bg-gray-100 rounded-xl overflow-hidden flex-shrink-0 shadow-sm">
@@ -203,9 +220,16 @@ export const VendorDashboardPage: React.FC<VendorDashboardPageProps> = ({ onNavi
               <p className="text-[#8363f2] text-2xl font-extrabold">Total - R12 563.00</p>
               <p className="text-gray-400 text-xs mt-1 uppercase font-bold tracking-widest">Target: R20 000</p>
             </div>
-            <div className="relative flex-1 w-full">
-              <svg viewBox="0 0 400 120" className="w-full h-full">
-                <path d="M0,100 Q40,100 70,70 T130,80 T190,50 T270,30 T340,20 L400,20" fill="none" stroke="#8363f2" strokeWidth="3" strokeLinecap="round" />
+            <div className="relative flex-1 w-full px-2">
+              <svg viewBox="0 0 400 120" className="w-full h-full overflow-visible">
+                <defs>
+                  <linearGradient id="gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor="#8363f2" stopOpacity="0.2" />
+                    <stop offset="100%" stopColor="#8363f2" stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                <path d="M0,100 C60,95 80,50 130,50 S180,90 230,40 S320,70 360,30 L400,30" fill="none" stroke="#8363f2" strokeWidth="4" strokeLinecap="round" />
+                <path d="M0,100 C60,95 80,50 130,50 S180,90 230,40 S320,70 360,30 L400,30 L400,120 L0,120 Z" fill="url(#gradient)" stroke="none" />
               </svg>
               <div className="flex justify-between text-[10px] font-bold text-gray-400 mt-4 px-2 uppercase tracking-tighter">
                 {['Jan', 'Feb', 'Mar', 'Apr', 'May', 'June', 'Jul', 'Agu', 'Sep', 'Oct', 'Nov'].map(m => (
@@ -217,7 +241,15 @@ export const VendorDashboardPage: React.FC<VendorDashboardPageProps> = ({ onNavi
 
           {/* Claimed Vouchers */}
           <div className="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm flex flex-col">
-            <h2 className="font-bold text-lg text-gray-800 mb-6">Claimed Vouchers</h2>
+            <div className="flex justify-between items-center mb-6">
+              <h2 className="font-bold text-lg text-gray-800">Claimed Vouchers</h2>
+              <button
+                onClick={() => setShowVoucherSort(!showVoucherSort)}
+                className="flex items-center gap-2 text-sm text-gray-600 bg-gray-50 px-4 py-2 rounded-xl border border-gray-100 relative"
+              >
+                <ListFilter size={16} /> Sort by
+              </button>
+            </div>
             <div className="space-y-4 overflow-y-auto flex-1">
               {claimedVouchers.map((v, i) => (
                 <div key={i} className="flex items-center gap-4 group cursor-pointer">
@@ -239,66 +271,61 @@ export const VendorDashboardPage: React.FC<VendorDashboardPageProps> = ({ onNavi
           </div>
 
           {/* Booking Calendar */}
-          <div className="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm flex flex-col">
-              <h2 className="font-bold text-lg text-gray-800 mb-6">Booking Calendar</h2>
-              <div className="flex justify-between items-center mb-4">
-                  <div className="flex items-center gap-2">
-                     <span className="text-sm font-bold text-gray-600">March</span>
-                     <span className="text-sm font-extrabold text-gray-900">2025</span>
-                  </div>
-                  <div className="flex gap-2">
-                    <ChevronLeft size={16} className="text-gray-300 cursor-pointer hover:text-gray-600" />
-                    <ChevronRight size={16} className="text-gray-300 cursor-pointer hover:text-gray-600" />
-                  </div>
+          <div className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm flex flex-col items-center">
+              <div className="flex justify-between items-center mb-6 px-1 mt-2 w-full">
+                <div className="flex items-center gap-2">
+                  <span className="text-lg font-bold text-gray-900">December 2025</span>
+                </div>
+                <div className="flex gap-4">
+                  <ChevronLeft size={20} className="text-gray-900 cursor-pointer" />
+                  <ChevronRight size={20} className="text-gray-900 cursor-pointer" />
+                </div>
               </div>
-              <div className="grid grid-cols-7 gap-1 mb-3">
-                  {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(d => (
-                     <span key={d} className="text-[9px] font-bold text-gray-400 text-center uppercase tracking-tighter">{d}</span>
-                  ))}
-              </div>
-              <div className="grid grid-cols-7 gap-1 flex-1">
-                  {calendarDays.map((day, i) => (
-                    <div 
-                      key={i} 
-                      onClick={() => handleDateClick(day.d)}
-                      className={`h-7 w-full rounded-sm flex items-center justify-center text-[10px] font-bold transition-transform hover:scale-110 cursor-pointer
-                        ${day.c.includes('bg-') ? 'text-white ' + day.c : 'bg-transparent ' + day.c}`}
-                    >
-                      {day.d}
-                    </div>
-                  ))}
-              </div>
-              <div className="mt-6 pt-4 border-t border-gray-50 space-y-1">
-                  <p className="text-xs font-bold text-gray-700 uppercase">Total Booking ~42</p>
-                  <p className="text-xs font-bold text-gray-700 uppercase">Total revenue ~R12 586.00</p>
+              <DayPicker
+                mode="single"
+                selected={selectedDate}
+                onSelect={setSelectedDate}
+                onDayClick={handleDateClick}
+                month={new Date(2025, 11)} // December 2025
+                modifiers={modifiers}
+                modifiersClassNames={{
+                  purple: '!bg-[#8363f2] !text-white hover:!bg-[#7354e1]',
+                  red: '!bg-red-500 !text-white hover:!bg-red-600',
+                  indigo: '!bg-indigo-900 !text-white hover:!bg-indigo-800',
+                  orange: '!bg-orange-500 !text-white hover:!bg-orange-600',
+                  today: '!font-bold !text-[#8363f2]',
+                }}
+                components={{ 
+                  Caption: () => null,
+                  Head: () => (
+                    <thead className="rdp-head">
+                      <tr className="flex w-full justify-between mb-4 gap-1">
+                        {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((day) => (
+                          <th key={day} className="w-8 text-center text-[13px] font-bold text-gray-400">
+                            {day}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                  )
+                }}
+                className="!m-0"
+                classNames={{
+                  table: 'w-full',
+                  tbody: 'w-full flex flex-col gap-2',
+                  row: 'flex w-full justify-between gap-1',
+                  cell: 'p-0',
+                  day: 'w-8 h-8 flex items-center justify-center text-[13px] font-medium rounded-md hover:bg-gray-100 transition-colors text-gray-900',
+                  day_selected: '!bg-[#8363f2] !text-white hover:!bg-[#7354e1]',
+                  day_today: 'font-bold text-[#8363f2]',
+                  day_outside: 'text-gray-300',
+                }}
+              />
+              <div className="mt-auto pt-4 border-t border-gray-100 space-y-1 w-full">
+                  <p className="text-xs font-medium text-gray-500">Total Booking - 42</p>
+                  <p className="text-xs font-medium text-gray-500">Total revenue - R12 586.00</p>
               </div>
           </div>
-        </div>
-
-        {/* --- PERFORMANCE BANNER --- */}
-        <div className="mt-8 bg-gradient-to-r from-[#8363f2] to-[#a78bfa] rounded-2xl shadow-xl p-8 text-white">
-            <div className="flex flex-col md:flex-row justify-between items-center">
-                <div>
-                  <h3 className="text-2xl font-bold mb-2 tracking-tight">Business Performance</h3>
-                  <p className="opacity-90 font-medium">Your business is performing well this month</p>
-                  <div className="flex items-center gap-10 mt-6">
-                      <div>
-                        <p className="text-3xl font-extrabold">42</p>
-                        <p className="text-[10px] font-bold opacity-80 uppercase tracking-widest mt-1">Total Bookings</p>
-                      </div>
-                      <div>
-                        <p className="text-3xl font-extrabold">R12.5K</p>
-                        <p className="text-[10px] font-bold opacity-80 uppercase tracking-widest mt-1">Monthly Revenue</p>
-                      </div>
-                  </div>
-                </div>
-                <button 
-                  onClick={() => onNavigate('vendorOverview')}
-                  className="mt-6 md:mt-0 px-10 py-3.5 bg-white text-[#8363f2] font-extrabold rounded-xl hover:bg-gray-50 transition-all shadow-lg"
-                >
-                  Detailed Analytics
-                </button>
-            </div>
         </div>
       </div>
 
@@ -306,7 +333,7 @@ export const VendorDashboardPage: React.FC<VendorDashboardPageProps> = ({ onNavi
       <BookingDetailModal 
         isOpen={showBookingModal}
         onClose={() => setShowBookingModal(false)}
-        date={selectedDate}
+        date={selectedDate?.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) || ''}
         onCancelClick={() => {
           setShowBookingModal(false);
           setShowCancelModal(true);
@@ -380,7 +407,7 @@ export const VendorDashboardPage: React.FC<VendorDashboardPageProps> = ({ onNavi
 
       {/* Sort Dropdown */}
       {showSort && (
-        <div className="absolute top-56 left-[600px] w-48 bg-white rounded-lg shadow-lg p-2 z-50 border border-gray-200">
+        <div className="absolute top-[21rem] right-[calc(50%+1.5rem)] w-48 bg-white rounded-lg shadow-lg p-2 z-50 border border-gray-200">
           <button
             onClick={() => { toast.success('Sorted by Progress'); setShowSort(false); }}
             className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50"
@@ -404,30 +431,48 @@ export const VendorDashboardPage: React.FC<VendorDashboardPageProps> = ({ onNavi
 
       {/* Filter Dropdown */}
       {showFilter && (
-        <div className="absolute top-56 right-[500px] w-56 bg-white rounded-lg shadow-lg p-2 z-50 border border-gray-200">
+        <div className="absolute top-[21rem] right-8 w-48 bg-white rounded-lg shadow-lg p-2 z-50 border border-gray-200">
           <button
-            onClick={() => { toast.success('Showing This Month'); setShowFilter(false); }}
+            onClick={() => { toast.success('Filtered by This Month'); setShowFilter(false); }}
             className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50"
           >
             This Month
           </button>
           <button
-            onClick={() => { toast.success('Showing Last Month'); setShowFilter(false); }}
+            onClick={() => { toast.success('Filtered by Last Month'); setShowFilter(false); }}
             className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50"
           >
             Last Month
           </button>
           <button
-            onClick={() => { toast.success('Showing This Year'); setShowFilter(false); }}
+            onClick={() => { toast.success('Filtered by This Year'); setShowFilter(false); }}
             className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50"
           >
             This Year
           </button>
           <button
-            onClick={() => { toast.success('Showing Custom Range'); setShowFilter(false); }}
+            onClick={() => { toast.success('Filtered by Custom Range'); setShowFilter(false); }}
             className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50"
           >
             Custom Range
+          </button>
+        </div>
+      )}
+
+      {/* Voucher Sort Dropdown */}
+      {showVoucherSort && (
+        <div className="absolute bottom-[21rem] right-[calc(50%+1.5rem)] w-48 bg-white rounded-lg shadow-lg p-2 z-50 border border-gray-200">
+          <button
+            onClick={() => { toast.success('Sorted by Date'); setShowVoucherSort(false); }}
+            className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50"
+          >
+            By Date
+          </button>
+          <button
+            onClick={() => { toast.success('Sorted by Name'); setShowVoucherSort(false); }}
+            className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50"
+          >
+            By Name
           </button>
         </div>
       )}

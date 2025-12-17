@@ -24,7 +24,7 @@ export const CreateMenuModal: React.FC<CreateMenuModalProps> = ({ isOpen, onClos
   return (
     <>
       <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[60]" onClick={onClose}></div>
-      <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[70] bg-white rounded-3xl shadow-2xl p-8 w-96">
+      <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[70] bg-white rounded-3xl shadow-2xl p-8 w-96 border-2 border-gray-800">
         <div className="flex justify-between items-start mb-6">
           <div>
             <h3 className="text-2xl font-bold text-gray-900 tracking-tight">Create</h3>
