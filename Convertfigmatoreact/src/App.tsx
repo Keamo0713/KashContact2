@@ -38,9 +38,43 @@ import PersonalGoalsPage from "./src/pages/corporate/PersonalGoalsPage";
 import CorporateHelpSupportPage from "./src/pages/corporate/CorporateHelpSupportPage";
 import SaveDraftPage from "./src/pages/corporate/SaveDraftPage";
 import CorporateVouchersPage from "./src/pages/corporate/CorporateVouchersPage";
+
+// Vendor pages
+import { VendorOverviewPage } from "./src/pages/vendor/VendorOverviewPage";
+import { VendorDashboardPage } from "./src/pages/vendor/VendorDashboardPage";
+import { MyServicesPage } from "./src/pages/vendor/MyServicesPage";
+import { CreateServicePage } from "./src/pages/vendor/CreateServicePage";
+import { ReportOrdersPage } from "./src/pages/vendor/ReportOrdersPage";
+import { ApproveBookingPage } from "./src/pages/vendor/ApproveBookingPage";
+import { VendorCampaignsPage } from "./src/pages/vendor/VendorCampaignsPage";
+import { VendorTransactionsPage } from "./src/pages/vendor/VendorTransactionPage";
+import { VendorProfilePage } from "./src/pages/vendor/VendorProfilePage";
+import { VendorDraftsPage } from "./src/pages/vendor/VendorDraftsPage";
+import { VendorHelpSupportPage } from "./src/pages/vendor/VendorHelpSupportPage";
+import { VendorMessagesPage } from "./src/pages/vendor/VendorMessagesPage";
+import { CreateVoucherPage } from "./src/pages/vendor/CreateVoucherPage";
+import { EditBookingPage } from "./src/pages/vendor/EditBookingPage";
+import { ViewCampaignPage as VendorViewCampaignPage } from "./src/pages/vendor/ViewCampaignPage";
+import { InvoicePage } from "./src/pages/vendor/InvoicePage";
+import { CreateSubAdminPage } from "./src/pages/vendor/CreateSubAdminPage";
+
+// New vendor pages
+import { CreateServicePageAlt } from "./src/pages/vendor/CreateServicePageAlt";
+
 import "./styles/globals.css";
 
 type Page =
+  // Auth pages
+  | "selectUserType"
+  | "signup"
+  | "vendorSignup"
+  | "otpVerification"
+  | "signupSuccess"
+  | "login"
+  | "forgotPassword"
+  | "createNewPassword"
+  
+  // User pages
   | "dashboard"
   | "campaigns"
   | "vouchers"
@@ -66,14 +100,8 @@ type Page =
   | "managingCampaigns"
   | "helpSupport"
   | "selectServices"
-  | "signup"
-  | "vendorSignup"
-  | "otpVerification"
-  | "signupSuccess"
-  | "login"
-  | "forgotPassword"
-  | "createNewPassword"
-  | "vendorDashboard"
+  
+  // Corporate pages
   | "corporateDashboard"
   | "corporateCampaigns"
   | "corporateProfile"
@@ -82,15 +110,32 @@ type Page =
   | "addMembers"
   | "campaignTransactions"
   | "cancelCampaign"
-  | "createCampaign"
   | "editCampaign"
   | "viewCampaign"
   | "sendReminders"
   | "personalGoals"
   | "corporateHelpSupport"
   | "saveDraft"
-  | "selectUserType"
-  | "corporateVouchers";
+  | "corporateVouchers"
+  
+  // Vendor pages
+  | "vendorOverview"
+  | "myServices"
+  | "createService"
+  | "reportOrders"
+  | "approveBooking"
+  | "vendorDashboard"
+  | "vendorCampaigns"
+  | "vendorTransactions"
+  | "vendorProfile"
+  | "vendorDrafts"
+  | "vendorHelpSupport"
+  | "vendorMessages"
+  | "createVoucher"
+  | "editBooking"
+  | "vendorViewCampaign"
+  | "vendorInvoice"
+  | "createSubAdmin";
 
 function App() {
   const [currentPage, setCurrentPage] = useState<Page>("selectUserType");
@@ -98,7 +143,92 @@ function App() {
   const [userEmail, setUserEmail] = useState<string>("");
   const [isPasswordResetFlow, setIsPasswordResetFlow] = useState<boolean>(false);
 
+  // Define which pages belong to which account type
+  const pageToAccountType: Record<Page, "user" | "vendor" | "corporate" | "auth"> = {
+    // Auth pages
+    selectUserType: "auth",
+    signup: "auth",
+    vendorSignup: "auth",
+    otpVerification: "auth",
+    signupSuccess: "auth",
+    login: "auth",
+    forgotPassword: "auth",
+    createNewPassword: "auth",
+    
+    // User pages
+    dashboard: "user",
+    campaigns: "user",
+    vouchers: "user",
+    transactions: "user",
+    profile: "user",
+    overview: "user",
+    draft: "user",
+    howItWorks: "user",
+    campaignDetail: "user",
+    viewCampaignDetail: "user",
+    messaging: "user",
+    serviceDetail: "user",
+    selectedServices: "user",
+    createCampaign: "user",
+    manageCampaign: "user",
+    contributors: "user",
+    contributorDetail: "user",
+    campaignSchedule: "user",
+    campaignsHistory: "user",
+    contribute: "user",
+    individualCampaign: "user",
+    groupCampaign: "user",
+    managingCampaigns: "user",
+    helpSupport: "user",
+    selectServices: "user",
+    
+    // Corporate pages
+    corporateDashboard: "corporate",
+    corporateCampaigns: "corporate",
+    corporateProfile: "corporate",
+    corporateTransactions: "corporate",
+    corporateDrafts: "corporate",
+    addMembers: "corporate",
+    campaignTransactions: "corporate",
+    cancelCampaign: "corporate",
+    editCampaign: "corporate",
+    viewCampaign: "corporate",
+    sendReminders: "corporate",
+    personalGoals: "corporate",
+    corporateHelpSupport: "corporate",
+    saveDraft: "corporate",
+    corporateVouchers: "corporate",
+    
+    // Vendor pages
+    vendorOverview: "vendor",
+    myServices: "vendor",
+    createService: "vendor",
+    reportOrders: "vendor",
+    approveBooking: "vendor",
+    vendorDashboard: "vendor",
+    vendorCampaigns: "vendor",
+    vendorTransactions: "vendor",
+    vendorProfile: "vendor",
+    vendorDrafts: "vendor",
+    vendorHelpSupport: "vendor",
+    vendorMessages: "vendor",
+    createVoucher: "vendor",
+    editBooking: "vendor",
+    vendorViewCampaign: "vendor",
+    vendorInvoice: "vendor",
+    createSubAdmin: "vendor",
+  };
+
   const handleNavigate = (page: Page) => {
+    // Check if user is trying to navigate to a page that doesn't belong to their account type
+    const requiredType = pageToAccountType[page];
+    
+    // Allow auth pages and pages matching current account type
+    if (requiredType !== "auth" && requiredType !== accountType) {
+      console.warn(`Cannot navigate to ${page} - this page is for ${requiredType} accounts only`);
+      return; // Prevent navigation
+    }
+    
     // Track if we're entering password reset flow
     if (page === 'forgotPassword') {
       setIsPasswordResetFlow(true);
@@ -114,7 +244,6 @@ function App() {
 
   const handleSignUp = (type: "user" | "vendor" | "corporate") => {
     setAccountType(type);
-    // Navigate to create account page for ALL user types
     handleNavigate('vendorSignup');
   };
 
@@ -130,6 +259,15 @@ function App() {
     console.log("Login:", { email, password, type });
     setAccountType(type);
     setUserEmail(email);
+    
+    // Navigate to appropriate dashboard based on account type
+    if (type === "vendor") {
+      handleNavigate("vendorOverview");
+    } else if (type === "corporate") {
+      handleNavigate("corporateDashboard");
+    } else {
+      handleNavigate("dashboard");
+    }
   };
 
   const handleLogout = () => {
@@ -141,6 +279,7 @@ function App() {
 
   const renderPage = () => {
     switch (currentPage) {
+      // Auth pages
       case "selectUserType":
         return (
           <SelectUserTypePage
@@ -201,8 +340,9 @@ function App() {
             accountType={accountType}
           />
         );
+
+      // User pages
       case "dashboard":
-      case "vendorDashboard":
         return (
           <DashboardPage
             onNavigate={handleNavigate}
@@ -210,6 +350,151 @@ function App() {
             onLogout={handleLogout}
           />
         );
+      case "profile":
+        if (accountType === "vendor") {
+          return (
+            <VendorProfilePage
+              onNavigate={handleNavigate}
+              onLogout={handleLogout}
+            />
+          );
+        }
+        return (
+          <ProfilePage
+            onNavigate={handleNavigate}
+            onLogout={handleLogout}
+          />
+        );
+      case "transactions":
+        if (accountType === "vendor") {
+          return (
+            <VendorTransactionsPage
+              onNavigate={handleNavigate}
+              onLogout={handleLogout}
+            />
+          );
+        }
+        return (
+          <UserTransactionsPage
+            onNavigate={handleNavigate}
+          />
+        );
+      case "helpSupport":
+        if (accountType === "vendor") {
+          return (
+            <VendorHelpSupportPage
+              onNavigate={handleNavigate}
+              onLogout={handleLogout}
+            />
+          );
+        }
+        return (
+          <HelpSupportPage
+            onNavigate={handleNavigate}
+          />
+        );
+      case "messaging":
+        if (accountType === "vendor") {
+          return (
+            <VendorMessagesPage
+              onNavigate={handleNavigate}
+              onLogout={handleLogout}
+            />
+          );
+        }
+        return (
+          <MessageChatPage
+            onNavigate={handleNavigate}
+          />
+        );
+      case "overview":
+        if (accountType === "vendor") {
+          return (
+            <VendorOverviewPage
+              onNavigate={handleNavigate}
+              onLogout={handleLogout}
+            />
+          );
+        }
+        return accountType === "corporate" ? (
+          <CorporateOverviewPage
+            onNavigate={handleNavigate}
+            onLogout={handleLogout}
+          />
+        ) : (
+          <OverviewPage
+            onNavigate={handleNavigate}
+            onLogout={handleLogout}
+          />
+        );
+      case "serviceDetail":
+        return (
+          <ServiceDetailPage
+            onNavigate={handleNavigate}
+          />
+        );
+      case "campaigns":
+        if (accountType === "vendor") {
+          return (
+            <VendorCampaignsPage
+              onNavigate={handleNavigate}
+              onLogout={handleLogout}
+            />
+          );
+        }
+        return (
+          <CampaignsPage
+            onNavigate={handleNavigate}
+          />
+        );
+      case "campaignDetail":
+      case "viewCampaignDetail":
+        if (accountType === "vendor") {
+          return (
+            <VendorViewCampaignPage
+              onNavigate={handleNavigate}
+              onLogout={handleLogout}
+            />
+          );
+        }
+        return (
+          <ViewCampaignDetailPage
+            onNavigate={handleNavigate}
+            onLogout={handleLogout}
+          />
+        );
+      case "vouchers":
+        if (accountType === "vendor") {
+          return (
+            <CreateVoucherPage
+              onNavigate={handleNavigate}
+              onLogout={handleLogout}
+            />
+          );
+        }
+        return (
+          <VouchersPage
+            onNavigate={handleNavigate}
+            onLogout={handleLogout}
+          />
+        );
+      case "draft":
+        if (accountType === "vendor") {
+          return (
+            <VendorDraftsPage
+              onNavigate={handleNavigate}
+              onLogout={handleLogout}
+            />
+          );
+        }
+        return (
+          <SaveAsDraftPage
+            onNavigate={handleNavigate}
+            onLogout={handleLogout}
+          />
+        );
+
+      // Corporate pages
       case "corporateDashboard":
         return (
           <CorporateDashboardPage
@@ -246,13 +531,6 @@ function App() {
       case "corporateVouchers":
         return (
           <CorporateVouchersPage
-            onNavigate={handleNavigate}
-            onLogout={handleLogout}
-          />
-        );
-      case "profile":
-        return (
-          <ProfilePage
             onNavigate={handleNavigate}
             onLogout={handleLogout}
           />
@@ -325,77 +603,129 @@ function App() {
             onNavigate={handleNavigate}
           />
         );
-      case "profile":
+
+      // Vendor pages
+      case "vendorOverview":
         return (
-          <ProfilePage
+          <VendorOverviewPage
             onNavigate={handleNavigate}
             onLogout={handleLogout}
           />
         );
-      case "transactions":
+      case "vendorDashboard":
         return (
-          <UserTransactionsPage
-            onNavigate={handleNavigate}
-          />
-        );
-      case "helpSupport":
-        return (
-          <HelpSupportPage
-            onNavigate={handleNavigate}
-          />
-        );
-      case "messaging":
-        return (
-          <MessageChatPage
-            onNavigate={handleNavigate}
-          />
-        );
-      case "overview":
-        return accountType === "corporate" ? (
-          <CorporateOverviewPage
-            onNavigate={handleNavigate}
-            onLogout={handleLogout}
-          />
-        ) : (
-          <OverviewPage
+          <VendorDashboardPage
             onNavigate={handleNavigate}
             onLogout={handleLogout}
           />
         );
-      case "serviceDetail":
+      case "vendorCampaigns":
         return (
-          <ServiceDetailPage
-            onNavigate={handleNavigate}
-          />
-        );
-      case "campaigns":
-        return (
-          <CampaignsPage
-            onNavigate={handleNavigate}
-          />
-        );
-      case "campaignDetail":
-      case "viewCampaignDetail":
-        return (
-          <ViewCampaignDetailPage
+          <VendorCampaignsPage
             onNavigate={handleNavigate}
             onLogout={handleLogout}
           />
         );
-      case "vouchers":
+      case "vendorTransactions":
         return (
-          <VouchersPage
+          <VendorTransactionsPage
             onNavigate={handleNavigate}
             onLogout={handleLogout}
           />
         );
-      case "draft":
+      case "vendorProfile":
         return (
-          <SaveAsDraftPage
+          <VendorProfilePage
             onNavigate={handleNavigate}
             onLogout={handleLogout}
           />
         );
+      case "vendorDrafts":
+        return (
+          <VendorDraftsPage
+            onNavigate={handleNavigate}
+            onLogout={handleLogout}
+          />
+        );
+      case "vendorHelpSupport":
+        return (
+          <VendorHelpSupportPage
+            onNavigate={handleNavigate}
+            onLogout={handleLogout}
+          />
+        );
+      case "vendorMessages":
+        return (
+          <VendorMessagesPage
+            onNavigate={handleNavigate}
+            onLogout={handleLogout}
+          />
+        );
+      case "createVoucher":
+        return (
+          <CreateVoucherPage
+            onNavigate={handleNavigate}
+            onLogout={handleLogout}
+          />
+        );
+      case "editBooking":
+        return (
+          <EditBookingPage
+            onNavigate={handleNavigate}
+            onLogout={handleLogout}
+          />
+        );
+      case "vendorViewCampaign":
+        return (
+          <VendorViewCampaignPage
+            onNavigate={handleNavigate}
+            onLogout={handleLogout}
+          />
+        );
+      case "vendorInvoice":
+        return (
+          <InvoicePage
+            onNavigate={handleNavigate}
+            onLogout={handleLogout}
+          />
+        );
+      case "createSubAdmin":
+        return (
+          <CreateSubAdminPage
+            onNavigate={handleNavigate}
+            onLogout={handleLogout}
+          />
+        );
+
+      case "myServices":
+        return (
+          <MyServicesPage
+            onNavigate={handleNavigate}
+            onLogout={handleLogout}
+          />
+        );
+      case "createService":
+        return (
+          <CreateServicePage
+            onNavigate={handleNavigate}
+            onLogout={handleLogout}
+          />
+        );
+      case "reportOrders":
+        return (
+          <ReportOrdersPage
+            onNavigate={handleNavigate}
+            onLogout={handleLogout}
+          />
+        );
+      case "approveBooking":
+        return (
+          <ApproveBookingPage
+            onNavigate={handleNavigate}
+            onLogout={handleLogout}
+          />
+        );
+
       default:
         return (
           <div className="min-h-screen bg-gray-50 flex items-center justify-center">

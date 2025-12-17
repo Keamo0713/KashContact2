@@ -1,7 +1,5 @@
-import svgPaths from '../../../imports/svg-c93d13tepm';
-import imgKcLogoWhite2Transparent1 from "figma:asset/4b4bad59041302b06eae37218f1d3bd7c64d7d1e.png";
-
-type Page = "dashboard" | "campaigns" | "vouchers" | "transactions" | "profile" | "overview" | "draft" | "howItWorks" | "campaignDetail" | "viewCampaignDetail" | "messaging" | "serviceDetail" | "selectedServices" | "createCampaign" | "manageCampaign" | "contributors" | "contributorDetail" | "campaignSchedule" | "campaignsHistory" | "contribute" | "individualCampaign" | "groupCampaign" | "managingCampaigns" | "helpSupport" | "selectServices" | "signup" | "vendorSignup" | "otpVerification" | "signupSuccess" | "login" | "forgotPassword" | "createNewPassword" | "vendorDashboard" | "corporateDashboard" | "corporateCampaigns" | "corporateProfile" | "corporateTransactions" | "corporateDrafts" | "addMembers" | "campaignTransactions" | "cancelCampaign" | "editCampaign" | "viewCampaign" | "sendReminders" | "personalGoals" | "corporateHelpSupport" | "saveDraft" | "selectUserType";
+import React from 'react';
+import { Page } from '../../types';
 
 interface VendorSidebarProps {
   activePage: Page;
@@ -37,23 +35,22 @@ export function VendorSidebar({ activePage, onNavigate, onLogout }: VendorSideba
     <aside className="w-[240px] bg-white border-r border-gray-200 flex flex-col">
       {/* Logo */}
       <div className="p-6 flex items-center justify-center">
-        <img 
-          alt="KC Logo" 
-          className="h-12 w-auto object-contain" 
-          src={imgKcLogoWhite2Transparent1} 
-        />
+        <div className="h-12 w-auto flex items-center justify-center text-white font-bold text-xl">
+          KC
+        </div>
       </div>
 
       {/* Navigation */}
       <nav className="flex-1 px-3 space-y-1">
+        
         <SidebarItem
           icon={
             <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
             </svg>
           }
           label="Dashboard"
-          active={activePage === 'dashboard' || activePage === 'vendorDashboard'}
+          active={activePage === 'vendorDashboard'}
           onClick={() => onNavigate('vendorDashboard')}
         />
         <SidebarItem
@@ -63,18 +60,18 @@ export function VendorSidebar({ activePage, onNavigate, onLogout }: VendorSideba
             </svg>
           }
           label="Campaigns"
-          active={activePage === 'campaigns'}
-          onClick={() => onNavigate('campaigns')}
+          active={activePage === 'vendorCampaigns' || activePage === 'campaigns'}
+          onClick={() => onNavigate('vendorCampaigns')}
         />
         <SidebarItem
           icon={
             <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
             </svg>
           }
-          label="Vouchers"
-          active={activePage === 'vouchers'}
-          onClick={() => onNavigate('vouchers')}
+          label="My Services"
+          active={activePage === 'myServices'}
+          onClick={() => onNavigate('myServices')}
         />
         <SidebarItem
           icon={
@@ -83,8 +80,50 @@ export function VendorSidebar({ activePage, onNavigate, onLogout }: VendorSideba
             </svg>
           }
           label="Transactions"
-          active={activePage === 'transactions'}
-          onClick={() => onNavigate('transactions')}
+          active={activePage === 'vendorTransactions' || activePage === 'transactions'}
+          onClick={() => onNavigate('vendorTransactions')}
+        />
+
+      
+        <SidebarItem
+          icon={
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+            </svg>
+          }
+          label="Create Service"
+          active={activePage === 'createService'}
+          onClick={() => onNavigate('createService')}
+        />
+        <SidebarItem
+          icon={
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
+            </svg>
+          }
+          label="Create Voucher"
+          active={activePage === 'createVoucher' || activePage === 'vouchers'}
+          onClick={() => onNavigate('createVoucher')}
+        />
+        <SidebarItem
+          icon={
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+            </svg>
+          }
+          label="Booking Requests"
+          active={activePage === 'approveBooking'}
+          onClick={() => onNavigate('approveBooking')}
+        />
+        <SidebarItem
+          icon={
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+            </svg>
+          }
+          label="Messages"
+          active={activePage === 'vendorMessages' || activePage === 'messaging'}
+          onClick={() => onNavigate('vendorMessages')}
         />
         <SidebarItem
           icon={
@@ -93,18 +132,18 @@ export function VendorSidebar({ activePage, onNavigate, onLogout }: VendorSideba
             </svg>
           }
           label="Profile"
-          active={activePage === 'profile'}
-          onClick={() => onNavigate('profile')}
+          active={activePage === 'vendorProfile' || activePage === 'profile'}
+          onClick={() => onNavigate('vendorProfile')}
         />
         <SidebarItem
           icon={
             <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13 0a4 4 0 110 5.292" />
             </svg>
           }
-          label="Overview"
-          active={activePage === 'overview'}
-          onClick={() => onNavigate('overview')}
+          label="Sub Admin"
+          active={activePage === 'createSubAdmin'}
+          onClick={() => onNavigate('createSubAdmin')}
         />
         <SidebarItem
           icon={
@@ -112,19 +151,9 @@ export function VendorSidebar({ activePage, onNavigate, onLogout }: VendorSideba
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
             </svg>
           }
-          label="Draft"
-          active={activePage === 'draft'}
-          onClick={() => onNavigate('draft')}
-        />
-        <SidebarItem
-          icon={
-            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-            </svg>
-          }
-          label="Messaging"
-          active={activePage === 'messaging'}
-          onClick={() => onNavigate('messaging')}
+          label="Drafts"
+          active={activePage === 'vendorDrafts' || activePage === 'draft'}
+          onClick={() => onNavigate('vendorDrafts')}
         />
       </nav>
 
@@ -136,9 +165,9 @@ export function VendorSidebar({ activePage, onNavigate, onLogout }: VendorSideba
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
           }
-          label="Help"
-          active={activePage === 'helpSupport'}
-          onClick={() => onNavigate('helpSupport')}
+          label="Help & Support"
+          active={activePage === 'vendorHelpSupport' || activePage === 'helpSupport'}
+          onClick={() => onNavigate('vendorHelpSupport')}
         />
 
         <button 
@@ -154,5 +183,3 @@ export function VendorSidebar({ activePage, onNavigate, onLogout }: VendorSideba
     </aside>
   );
 }
-
-
